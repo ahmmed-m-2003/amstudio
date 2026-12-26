@@ -1,0 +1,732 @@
+<!doctype html>
+<!-- لتغيير لون الموقع: غيّر data-theme هنا (sage | sky | rose | lavender | sand) أو عدّل css/theme.css -->
+<html lang="ar" dir="rtl" data-theme="sage" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMStudio | أحمد محمد، تصميم داخلي</title>
+<meta name="description" content="أحمد محمد، مصمم داخلي ومؤسس AMStudio. تصميم بيوت ومحلات مريحة وعملية، من المخطط لحد التصور ثلاثي الأبعاد.">
+<meta name="theme-color" content="#1c251d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="AMStudio | أحمد محمد، تصميم داخلي">
+<meta property="og:description" content="تصميم بيوت ومحلات مريحة وعملية، من المخطط لحد التصور ثلاثي الأبعاد.">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/services.css">
+<link rel="stylesheet" href="css/contact.css">
+<link rel="stylesheet" href="css/dark.css">
+<script>document.documentElement.classList.add("js"); try { if (localStorage.getItem("amstudio-mode") === "light") document.documentElement.removeAttribute("data-mode") } catch (e) {}</script>
+<script defer src="js/vendor/lenis.min.js"></script>
+<script defer src="js/scroll.js"></script>
+<script defer src="js/theme.js"></script>
+<script defer src="js/nav.js"></script>
+<script defer src="js/services.js"></script>
+<script defer src="js/plan.js"></script>
+<script defer src="js/projects.js"></script>
+<script defer src="js/contact.js"></script>
+<script defer src="js/dark.js"></script>
+</head>
+<body>
+
+<!-- الأيقونات: بتتستخدم بـ <use href="#i-name"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /><path d="M12 4v6" /><path d="M2 18h20" /></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M12 12h.01" /><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /><path d="M22 13a18.15 18.15 0 0 1-20 0" /><rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /><path d="m14.5 12.5 2-2" /><path d="m11.5 9.5 2-2" /><path d="m8.5 6.5 2-2" /><path d="m17.5 15.5 2-2" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3" /><path d="m16 16-1.9-1.9" /></symbol>
+<symbol id="i-images" viewBox="0 0 24 24"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /><circle cx="13" cy="7" r="1" fill="currentColor" /><rect x="8" y="2" width="14" height="14" rx="2" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+<symbol id="i-facebook" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
+<symbol id="logo-mark" viewBox="4 2 32 35"><path d="M4 37V18a16 16 0 0 1 32 0v19Z" fill="var(--strong)"/><path d="M12 37V20a8 8 0 0 1 16 0v17Z" fill="var(--accent)"/><path d="M12 37V20a8 8 0 0 1 8-8v25Z" fill="var(--paper)"/><path d="M19.45 12.03H20V23.7h-4.6a4.6 4.6 0 0 1 4.05-4.6ZM18.4 24.5H20v1.6a1.6 1.6 0 0 1-1.6-1.6Z" fill="var(--lamp-start)"/><path d="M20.55 12.03H20V23.7h4.6a4.6 4.6 0 0 0-4.05-4.6ZM21.6 24.5H20v1.6a1.6 1.6 0 0 0 1.6-1.6Z" fill="var(--lamp-end)"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">روح للمحتوى</a>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="#home" aria-label="AMStudio، الرئيسية"><svg aria-hidden="true"><use href="#logo-mark"/></svg>AMStudio</a>
+    <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="افتح القائمة"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
+      <a href="#work">المشاريع</a>
+      <a href="#services">الخدمات</a>
+      <a href="#process">مراحل الشغل</a>
+      <a href="#about">من أنا</a>
+      <a class="btn btn--primary" href="#contact">تواصل معايا</a>
+    </nav>
+    <button class="mode-btn" type="button" aria-pressed="false" aria-label="دارك مود"><svg class="icon mode-btn__moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon mode-btn__sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ ١) الواجهة ============ -->
+<section class="hero" id="home" tabindex="-1">
+  <div class="hero__floor"></div>
+  <div class="container hero__content">
+    <div class="hero__text">
+      <h1>مساحات<br>تحكي عنك</h1>
+      <p class="lede">أنا أحمد محمد، مصمم داخلي ومؤسس AMStudio. بقدّم حلول تصميم بتجمع بين الجمال والوظيفة، وبهتم بالتفاصيل اللي بتخلّي كل مساحة مريحة وبتعبّر عن أصحابها.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#work">شوف المشاريع</a>
+        <a class="btn btn--ghost" href="#contact">احكيلي عن مساحتك</a>
+      </div>
+      <fieldset class="paint">
+        <legend>جرّب لون تاني<span class="paint__more"> على الحيطة</span></legend>
+        <div class="paint__cards">
+          <button class="paint__card" type="button" data-paint="sage" style="--chip:var(--paint-sage)"><span>مريمية</span></button>
+          <button class="paint__card" type="button" data-paint="sky" style="--chip:var(--paint-sky)"><span>سماوي</span></button>
+          <button class="paint__card" type="button" data-paint="rose" style="--chip:var(--paint-rose)"><span>وردي</span></button>
+          <button class="paint__card" type="button" data-paint="lavender" style="--chip:var(--paint-lavender)"><span>لافندر</span></button>
+          <button class="paint__card" type="button" data-paint="sand" style="--chip:var(--paint-sand)"><span>رملي</span></button>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <!-- رسمة الأوضة: خط الأرضية عند y=558 -->
+  <svg class="room" viewBox="0 0 1000 620" role="img" aria-label="رسمة لأوضة معيشة فيها شباك وكنبة وزرع وأباجورة وقطة نايمة">
+    <defs>
+      <clipPath id="window-clip"><path d="M100 428V104a112 112 0 0 1 224 0v324Z"/></clipPath>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--tint)"/><stop offset="1" stop-color="var(--glow)"/></linearGradient>
+      <radialGradient id="lamp-glow"><stop offset="0" stop-color="var(--glow)" stop-opacity=".95"/><stop offset="1" stop-color="var(--glow)" stop-opacity="0"/></radialGradient>
+      <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--paper)" stop-opacity=".65"/><stop offset="1" stop-color="var(--paper)" stop-opacity="0"/></linearGradient>
+      <g id="leaf"><path d="M0 0C-27-20-26-66 0-98 26-66 27-20 0 0Z"/><path d="M0 0V-84" fill="none" stroke="var(--paper)" stroke-opacity=".4" stroke-width="2"/></g>
+    </defs>
+
+    <!-- الشباك والمنظر -->
+    <g class="settle" style="--n:0">
+      <path d="M86 440V104a126 126 0 0 1 252 0v336Z" fill="var(--paper)"/>
+      <g class="view" clip-path="url(#window-clip)">
+        <rect x="100" y="-10" width="224" height="440" fill="url(#sky)"/>
+        <path class="stars" d="M150 60h.1M186 30h.1M128 150h.1M180 128h.1M236 52h.1M290 84h.1M150 236h.1M196 200h.1M246 236h.1M304 226h.1" stroke="#f6ecd4" stroke-width="4.5" stroke-linecap="round"/>
+        <g data-depth=".1">
+          <circle cx="262" cy="150" r="38" fill="var(--paper)"/>
+          <path d="M60 330c60-62 120-50 168-18 50-30 90-22 130 6v170H60Z" fill="var(--mid)"/>
+        </g>
+        <g data-depth=".05">
+          <path d="M60 380c70-40 150-34 290 4v80H60Z" fill="var(--tone)"/>
+          <path d="M140 384c-15-34-13-82 0-116 13 34 15 82 0 116Z" fill="var(--deep)"/>
+          <path d="M168 388c-11-26-10-62 0-86 10 24 11 60 0 86Z" fill="var(--strong)" opacity=".75"/>
+        </g>
+      </g>
+      <path d="M212 -8v436M100 104h224M100 212h224M100 320h224" stroke="var(--paper)" stroke-width="8"/>
+      <path d="M100 428V104a112 112 0 0 1 224 0v324" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <rect x="72" y="436" width="280" height="15" rx="4" fill="var(--paper)"/>
+      <rect x="72" y="451" width="280" height="5" fill="var(--line)"/>
+      <!-- الستارة -->
+      <path d="M34 -42h356" stroke="var(--wood-deep)" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="32" cy="-42" r="9" fill="var(--wood-deep)"/><circle cx="392" cy="-42" r="9" fill="var(--wood-deep)"/>
+      <path d="M46-40h72c6 180-2 400 10 590H34c10-190 6-400 12-590Z" fill="var(--tint)"/>
+      <path d="M64-38c4 200-4 400-4 586M84-38c2 200 2 400 4 586M104-38c-2 200 2 400 6 586" fill="none" stroke="var(--mid)" stroke-width="3" opacity=".6"/>
+      <path d="M308-40h72c6 200 4 400 12 590h-94c12-200 4-420 10-590Z" fill="var(--tint)"/>
+      <path d="M326-38c2 200-6 400-8 586M346-38c0 200 0 400 0 586M364-38c0 200 6 400 10 586" fill="none" stroke="var(--mid)" stroke-width="3" opacity=".6"/>
+    </g>
+
+    <!-- البراويز -->
+    <g class="settle" style="--n:2"><g transform="translate(-118 -118) scale(1.18)">
+      <g fill="var(--paper)" stroke="var(--wood-deep)" stroke-width="5">
+        <rect x="470" y="104" width="122" height="162" rx="3"/><rect x="616" y="104" width="142" height="92" rx="3"/><rect x="616" y="216" width="66" height="66" rx="3"/><rect x="700" y="216" width="58" height="66" rx="3"/>
+      </g>
+      <path d="M494 246v-58a37 37 0 0 1 74 0v58Z" fill="var(--tint)"/><path d="M512 246v-48a19 19 0 0 1 38 0v48Z" fill="var(--accent)"/><circle cx="531" cy="134" r="10" fill="var(--tone)"/>
+      <path d="M634 178v-54h106v54h-36M690 178h-56M676 124v26M676 164v14" fill="none" stroke="var(--deep)" stroke-width="3"/>
+      <path d="M649 272v-38M649 254c-14 0-18-8-18-16 12 0 18 6 18 16Zm0-8c12 0 17-7 17-15-11 0-17 6-17 15Z" fill="var(--leaf)" stroke="var(--leaf-deep)" stroke-width="2"/>
+      <path d="M714 268a15 15 0 0 1 30 0Z" fill="var(--accent-deep)"/><circle cx="729" cy="238" r="8" fill="var(--mid)"/>
+    </g></g>
+
+    <!-- نور الأباجورة -->
+    <circle cx="884" cy="248" r="190" fill="url(#lamp-glow)"/>
+    <!-- ضوء الشباك على الأرض -->
+    <path class="moonlight" d="M130 566h160l150 54H190Z" fill="url(#beam)"/>
+
+    <!-- السجادة -->
+    <ellipse cx="600" cy="590" rx="300" ry="27" fill="var(--accent-soft)"/>
+    <ellipse cx="600" cy="590" rx="272" ry="21" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="10 8"/>
+
+    <!-- الكنبة -->
+    <g class="settle" style="--n:4">
+      <path d="M452 540l-8 28M790 540l8 28" stroke="var(--wood-deep)" stroke-width="10" stroke-linecap="round"/>
+      <rect x="440" y="356" width="362" height="150" rx="38" fill="var(--tone)"/>
+      <path d="M621 366v100" stroke="var(--deep)" stroke-width="3" opacity=".5"/>
+      <rect x="440" y="478" width="362" height="68" rx="16" fill="var(--deep)"/>
+      <rect x="462" y="448" width="158" height="56" rx="20" fill="var(--mid)"/><rect x="622" y="448" width="158" height="56" rx="20" fill="var(--mid)"/>
+      <path d="M472 494h138M632 494h138" stroke="var(--tone)" stroke-width="3" stroke-linecap="round"/>
+      <rect x="410" y="410" width="66" height="138" rx="32" fill="var(--tone)"/><rect x="766" y="410" width="66" height="138" rx="32" fill="var(--tone)"/>
+      <path d="M424 440a20 20 0 0 1 38 0M780 440a20 20 0 0 1 38 0" fill="none" stroke="var(--deep)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <!-- مخدات -->
+      <rect x="486" y="378" width="78" height="76" rx="15" fill="var(--accent)" transform="rotate(-9 525 416)"/>
+      <rect x="532" y="390" width="70" height="66" rx="14" fill="var(--paper)" transform="rotate(8 567 423)"/>
+      <path d="M548 398l-8 50M565 400l-8 51M582 402l-8 52" stroke="var(--mid)" stroke-width="4" stroke-linecap="round"/>
+      <!-- القطة -->
+      <path d="M760 446c14-6 16-26 0-30" fill="none" stroke="var(--cat-deep)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M656 450c-4-34 30-50 62-48 34 2 54 22 50 48Z" fill="var(--cat)"/>
+      <path d="M650 414l3-22 15 11h13l14-11 4 24c0 20-10 34-25 34s-25-15-24-36Z" fill="var(--cat)"/>
+      <path d="M660 424q5 5 10 0M681 424q5 5 10 0M673 433l3 3 3-3" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M716 404l-3 14M734 406l-3 14M750 414l-5 12" stroke="var(--cat-deep)" stroke-width="5" stroke-linecap="round"/>
+    </g>
+
+    <!-- الأباجورة والترابيزة الجانبية -->
+    <g class="settle" style="--n:6">
+      <path class="pole" d="M884 280v280M848 562h72" stroke="var(--strong)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M846 192h76l26 92H820Z" fill="var(--glow)"/><path d="M820 284h128l-3-11H823Z" fill="var(--accent)"/>
+      <path d="M912 284v36" stroke="var(--accent-deep)" stroke-width="2.5"/><circle cx="912" cy="324" r="5" fill="var(--accent-deep)"/>
+    </g>
+    <g class="settle" style="--n:7">
+      <path d="M924 480l-8 92M986 480l8 92" stroke="var(--wood-deep)" stroke-width="7" stroke-linecap="round"/>
+      <rect x="902" y="466" width="106" height="14" rx="7" fill="var(--wood)"/>
+      <rect x="914" y="453" width="62" height="13" rx="3" fill="var(--strong)"/><rect x="920" y="441" width="50" height="12" rx="3" fill="var(--accent)"/>
+      <path d="M930 441c-7-18-5-32 4-38h16c9 6 11 20 4 38Z" fill="var(--paper)"/>
+      <path d="M942 404c-3-34-14-54-26-66M942 404c2-38 10-60 24-74M942 404v-84" fill="none" stroke="var(--leaf-deep)" stroke-width="3" stroke-linecap="round"/>
+      <g fill="var(--accent-soft)" stroke="var(--accent-deep)" stroke-width="1.5"><circle cx="915" cy="336" r="9"/><circle cx="966" cy="328" r="10"/><circle cx="942" cy="314" r="11"/><circle cx="927" cy="360" r="7"/><circle cx="957" cy="354" r="7"/></g>
+    </g>
+
+    <!-- الزرعة -->
+    <g class="settle" style="--n:5">
+      <g fill="none" stroke="var(--leaf-deep)" stroke-width="5" stroke-linecap="round"><path d="M376 490c-4-60-28-96-56-112M376 490c0-80-4-130-10-172M376 490c4-60 20-100 44-122M376 490c-2-40-20-58-44-60M376 490c4-36 18-50 38-54"/></g>
+      <g fill="var(--leaf)">
+        <use href="#leaf" transform="translate(324 382) rotate(-52)"/><use href="#leaf" transform="translate(416 372) rotate(38)"/>
+        <use href="#leaf" transform="translate(334 432) rotate(-78) scale(.8)"/>
+      </g>
+      <g fill="var(--leaf-deep)">
+        <use href="#leaf" transform="translate(366 326) rotate(-6) scale(1.12)"/><use href="#leaf" transform="translate(410 438) rotate(66) scale(.72)"/>
+        <use href="#leaf" transform="translate(352 372) rotate(-28) scale(.86)"/><use href="#leaf" transform="translate(388 398) rotate(16) scale(.78)"/>
+      </g>
+      <path d="M334 486h84l-10 84a10 10 0 0 1-10 8h-44a10 10 0 0 1-10-8Z" fill="var(--paper)"/>
+      <path d="M337 510h78M340 534h72" stroke="var(--accent)" stroke-width="6"/>
+      <rect x="328" y="478" width="96" height="16" rx="8" fill="var(--paper)"/><path d="M336 494h80" stroke="var(--line)" stroke-width="3"/>
+    </g>
+
+    <!-- ترابيزة القهوة -->
+    <g class="settle" style="--n:8">
+      <path d="M548 530l-16 66M664 530l16 66M606 536v66" stroke="var(--wood-deep)" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="606" cy="532" rx="104" ry="17" fill="var(--wood-deep)"/><ellipse cx="606" cy="526" rx="104" ry="17" fill="var(--wood)"/>
+      <rect x="538" y="512" width="62" height="10" rx="3" fill="var(--paper)"/><rect x="544" y="502" width="52" height="10" rx="3" fill="var(--strong)"/>
+      <path d="M636 498h34v16a12 12 0 0 1-12 12h-10a12 12 0 0 1-12-12Z" fill="var(--paper)"/><path d="M670 503a8 8 0 0 1 0 15" fill="none" stroke="var(--paper)" stroke-width="4"/>
+      <path class="steam" d="M647 490c-6-8 6-12 0-20M659 490c-6-8 6-12 0-20" fill="none" stroke="var(--paper)" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>
+</section>
+
+<!-- ============ ٢) المشاريع ============ -->
+<!-- الصور مؤقتة. كل مشروع له فولدر في assets/images: صورة 1 هي الغلاف، وباقي صوره جوه <template> -->
+<section class="section work" id="work" tabindex="-1">
+  <div class="container">
+    <div class="work__head">
+      <h2>مشاريع مختارة</h2>
+      <p class="lede">لكل مساحة طابعها وحلولها. افتح أي مشروع وشوف صوره وفكرته.</p>
+    </div>
+    <div class="work__grid">
+      <article class="project">
+        <div class="project__frame"><img src="assets/images/bedroom/3.webp" width="1400" height="1200" loading="lazy" alt="سرير خشب بمفرش بني محمر ومخدات مخططة"></div>
+        <div class="project__info">
+          <h3><button class="project__open" type="button" aria-haspopup="dialog">غرفة النوم</button></h3>
+          <p class="project__about">ألوان مريحة للعين وخامات ناعمة، مع لمسة برتقالي بتدّي الأوضة روح. والإضاءة على كذا مصدر عشان تناسب القراية والاسترخاء.</p>
+        </div>
+        <span class="project__cue" hidden><svg class="icon" aria-hidden="true"><use href="#i-images"/></svg><span data-photo-count></span></span>
+        <template>
+          <img src="assets/images/bedroom/1.webp" alt="غرفة نوم بحيطان فاتحة ولوحات وزرع ومخدات برتقالي">
+          <img src="assets/images/bedroom/2.webp" alt="سرير فاتح قدام حيطة زرقا هادية ووحدة إضاءة قش">
+          <img src="assets/images/bedroom/4.webp" alt="سرير خشب واطي بمفروشات بيضا">
+          <img src="assets/images/bedroom/5.webp" alt="سرير قدام حيطة أخضر غامق وكنبة خشب صغيرة">
+        </template>
+      </article>
+      <article class="project">
+        <div class="project__frame"><img src="assets/images/living/1.webp" width="1600" height="1200" loading="lazy" alt="غرفة معيشة بحيطان خضرا هادية وكنبة رمادي ووحدات إضاءة من القش"></div>
+        <div class="project__info">
+          <h3><button class="project__open" type="button" aria-haspopup="dialog">غرفة المعيشة</button></h3>
+          <p class="project__about">قعدة بدرجات هادية، والدفا جاي من الخشب والقش والإضاءة النازلة فوق الترابيزة. العفش متوزع بحيث الحركة تفضل سهلة حوالين المكان.</p>
+        </div>
+        <span class="project__cue" hidden><svg class="icon" aria-hidden="true"><use href="#i-images"/></svg><span data-photo-count></span></span>
+        <template>
+          <img src="assets/images/living/2.webp" alt="قعدة فيها سجادة حمرا وكنبة فاتحة وأطباق قش على الحيطة">
+          <img src="assets/images/living/3.webp" alt="كنبة جلد بني قدام حيطة لوحات وزرع">
+          <img src="assets/images/living/4.webp" alt="ركنة جلد بلون الجمل ومراية على شكل قوس">
+          <img src="assets/images/living/5.webp" alt="كنبة جلد قدام حيطة أخضر غامق ولوحات أبيض وأسود">
+        </template>
+      </article>
+      <article class="project">
+        <div class="project__frame"><img src="assets/images/console/1.webp" width="1200" height="1500" loading="lazy" alt="ركن فيه مراية دايرية كبيرة ووحدة خشب وزرع على حيطة خضرا"></div>
+        <div class="project__info">
+          <h3><button class="project__open" type="button" aria-haspopup="dialog">المدخل والاستقبال</button></h3>
+          <p class="project__about">أول حاجة بتشوفها وانت داخل: مراية دايرية بتوسّع المكان، ووحدة خشب للتخزين، وزرع بيربط الركن ببقية البيت من أول خطوة.</p>
+        </div>
+        <span class="project__cue" hidden><svg class="icon" aria-hidden="true"><use href="#i-images"/></svg><span data-photo-count></span></span>
+        <template>
+          <img src="assets/images/console/2.webp" alt="مدخل فيه مراية دايرية كبيرة ودكة خشب وعلّاقة">
+          <img src="assets/images/console/3.webp" alt="وحدة تخزين تحت مراية دايرية وكرسي أسود">
+          <img src="assets/images/console/4.webp" alt="وحدة تخزين دهبي وكرسي برتقالي وزرع كبير">
+          <img src="assets/images/console/5.webp" alt="أرفف خشب معلقة على حيطة بلون دافي">
+        </template>
+      </article>
+      <article class="project">
+        <div class="project__frame"><img src="assets/images/dining/1.webp" width="1600" height="1200" loading="lazy" alt="سفرة بكراسي قطيفة خضرا ومراية دايرية ونباتات كبيرة"></div>
+        <div class="project__info">
+          <h3><button class="project__open" type="button" aria-haspopup="dialog">غرفة السفرة</button></h3>
+          <p class="project__about">ترابيزة كبيرة في نص المكان وكراسي قطيفة بلون واضح على خلفية هادية، فالسفرة بتبقى هي بطلة المساحة من غير زحمة.</p>
+        </div>
+        <span class="project__cue" hidden><svg class="icon" aria-hidden="true"><use href="#i-images"/></svg><span data-photo-count></span></span>
+        <template>
+          <img src="assets/images/dining/2.webp" alt="سفرة بيضاوي بكراسي خشب سودا جنب شباك كبير">
+          <img src="assets/images/dining/3.webp" alt="سفرة دايرية بكراسي رمادي وستاير كحلي">
+          <img src="assets/images/dining/4.webp" alt="سفرة بيضا بكراسي زيتي وورق حائط أزرق">
+          <img src="assets/images/dining/5.webp" alt="ترابيزة خشب بسيطة جنب زرع وستارة بيضا">
+        </template>
+      </article>
+      <article class="project">
+        <div class="project__frame"><img src="assets/images/lounge/1.webp" width="2000" height="1000" loading="lazy" alt="صالة مفتوحة فاتحة اللون بركنة كبيرة وحيطة لوحات وضوء نهار"></div>
+        <div class="project__info">
+          <h3><button class="project__open" type="button" aria-haspopup="dialog">الصالة المفتوحة</button></h3>
+          <p class="project__about">مساحة مفتوحة بتستفيد من ضوء النهار، وركنة كبيرة بتحدد مكان القعدة، وحيطة لوحات بتدّي المكان شخصيته من غير ما تزحمه.</p>
+        </div>
+        <span class="project__cue" hidden><svg class="icon" aria-hidden="true"><use href="#i-images"/></svg><span data-photo-count></span></span>
+        <template>
+          <img src="assets/images/lounge/2.webp" alt="كنبة رمادي وترابيزات خشب على حيطة خضرا فاتحة">
+          <img src="assets/images/lounge/3.webp" alt="صالة فاتحة بشبابيك كبيرة وكنب رمادي">
+          <img src="assets/images/lounge/4.webp" alt="ركن قراية فيه كرسي جلد وأرفف مليانة زرع ولوحات">
+          <img src="assets/images/lounge/5.webp" alt="صالة بشبابيك طويلة وكنبة جلد وضوء شمس">
+        </template>
+      </article>
+      <article class="project">
+        <div class="project__frame"><img src="assets/images/cafe/1.webp" width="1200" height="1800" loading="lazy" alt="كافيه فاتح بكاونتر خشب وكراسي عالية ووحدات إضاءة قش وزرع كتير"></div>
+        <div class="project__info">
+          <h3><button class="project__open" type="button" aria-haspopup="dialog">الكافيه</button></h3>
+          <p class="project__about">كاونتر واضح من أول ما تدخل، وقعدات مختلفة للي مستعجل واللي قاعد شوية. والخشب والقش والزرع بيدّوا المكان دفا يخلّي الناس ترجعله.</p>
+        </div>
+        <span class="project__cue" hidden><svg class="icon" aria-hidden="true"><use href="#i-images"/></svg><span data-photo-count></span></span>
+        <template>
+          <img src="assets/images/cafe/2.webp" alt="صالة كافيه بيضا بشبابيك كبيرة ووحدات إضاءة قش فوق الترابيزات">
+          <img src="assets/images/cafe/3.webp" alt="كاونتر طويل أبيض وخشب بلمبات دايرية وأرضية منقوشة">
+          <img src="assets/images/cafe/4.webp" alt="بار خشب بكراسي جلد ونبات متسلق على الحيطة">
+          <img src="assets/images/cafe/5.webp" alt="ركن هادي بكرسي قطيفة أخضر ومراية خشب وزرع">
+        </template>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ٣) الخدمات ============ -->
+<section class="section services" id="services" tabindex="-1">
+  <div class="container">
+    <h2>جرّب بنفسك قبل ما نبدأ</h2>
+    <p class="lede">اختار خدمة، وشوف الأوضة وهي بتتغيّر قدامك.</p>
+
+    <div class="services__layout">
+      <div class="services__list" role="group" aria-label="الخدمات">
+        <button class="pick" type="button" data-service="layout" aria-pressed="true">
+          <span class="pick__name">التصميم الداخلي</span>
+          <span class="pick__text">كل قطعة في مكانها الصح، والحركة سهلة، ومفيش متر ضايع.</span>
+        </button>
+        <button class="pick" type="button" data-service="render" aria-pressed="false">
+          <span class="pick__name">التصور ثلاثي الأبعاد</span>
+          <span class="pick__text">شوف بيتك قبل ما تدفع في التنفيذ.</span>
+        </button>
+        <button class="pick" type="button" data-service="finish" aria-pressed="false">
+          <span class="pick__name">الخامات والإضاءة</span>
+          <span class="pick__text">جرّب الخامة والنور قبل ما تختار.</span>
+        </button>
+      </div>
+
+      <div class="services__view">
+        <div class="stage is-empty" id="service-stage" data-service="layout" data-floor="oak" data-light="day">
+          <svg class="stage__layer stage__layer--line" viewBox="0 0 1000 640" aria-hidden="true"></svg>
+          <svg class="stage__layer stage__layer--color" viewBox="0 0 1000 640" role="img" aria-label="رسمة أوضة معيشة بتتغيّر حسب الخدمة اللي تختارها"></svg>
+          <span class="stage__tag stage__tag--line">الرسم</span>
+          <span class="stage__tag stage__tag--color">الشكل النهائي</span>
+          <div class="stage__handle" aria-hidden="true"><i></i></div>
+          <input class="stage__range" id="service-split" type="range" min="0" max="100" value="56" dir="ltr" aria-label="اسحب بين الرسم والشكل النهائي">
+        </div>
+
+        <div class="controls">
+          <div class="controls__set" data-for="layout">
+            <button class="chip chip--action" type="button" id="service-furnish">فضّي الأوضة</button>
+          </div>
+          <div class="controls__set" data-for="render" hidden>
+            <p>اسحب الخط يمين وشمال.</p>
+          </div>
+          <div class="controls__set" data-for="finish" hidden>
+            <div class="option" role="group" aria-label="لون الحيطة"><span>الحيطة</span>
+              <button class="dot" type="button" data-wall="sage" aria-pressed="true" aria-label="مريمية" style="--c:color-mix(in oklab, var(--paint-sage) 48%, #fff)"></button>
+              <button class="dot" type="button" data-wall="sky" aria-pressed="false" aria-label="سماوي" style="--c:color-mix(in oklab, var(--paint-sky) 55%, #fff)"></button>
+              <button class="dot" type="button" data-wall="rose" aria-pressed="false" aria-label="وردي" style="--c:color-mix(in oklab, var(--paint-rose) 55%, #fff)"></button>
+              <button class="dot" type="button" data-wall="sand" aria-pressed="false" aria-label="رملي" style="--c:color-mix(in oklab, var(--paint-sand) 45%, #fff)"></button>
+            </div>
+            <div class="option" role="group" aria-label="الأرضية"><span>الأرضية</span>
+              <button class="dot dot--square" type="button" data-floor="oak" aria-pressed="true" aria-label="خشب فاتح" style="--c:#e3c8a4"></button>
+              <button class="dot dot--square" type="button" data-floor="walnut" aria-pressed="false" aria-label="خشب غامق" style="--c:#9a7252"></button>
+              <button class="dot dot--square" type="button" data-floor="tile" aria-pressed="false" aria-label="بلاط فاتح" style="--c:#eceae4"></button>
+            </div>
+            <div class="option" role="group" aria-label="الإضاءة"><span>النور</span>
+              <button class="chip" type="button" data-light="day" aria-pressed="true">نهار</button>
+              <button class="chip" type="button" data-light="night" aria-pressed="false">ليل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="service-window"><path d="M252 332V190a84 84 0 0 1 168 0v142Z"/></clipPath>
+    <clipPath id="service-floor"><path d="M190 410H810L1000 508V640H0V508Z"/></clipPath>
+    <linearGradient id="service-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--tint)"/><stop offset="1" stop-color="var(--glow)"/></linearGradient>
+    <linearGradient id="service-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="service-lamp"><stop offset="0" stop-color="#ffdca8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffcf94" stop-opacity=".4"/><stop offset="1" stop-color="#ffcf94" stop-opacity="0"/></radialGradient>
+    <pattern id="service-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="var(--line)" stroke-width=".8"/></pattern>
+  </defs>
+</svg>
+
+<!-- الأوضة: بتتنسخ مرتين، مرة ملوّنة ومرة خطوط.
+     s = خط من غير تعبئة، x = تفصيلة بتظهر في الملوّن بس -->
+<template id="service-room">
+  <svg>
+    <!-- الحيطان والسقف والأرضية -->
+    <path class="ceiling" d="M0 0H1000V0H931L810 70H190L69 0Z"/>
+    <path class="wall wall--side" d="M0 0H69L190 70V410L0 508Z"/>
+    <path class="wall wall--side" d="M1000 0H931L810 70V410L1000 508Z"/>
+    <path class="wall" d="M190 70H810V410H190Z"/>
+    <path class="floor" d="M190 410H810L1000 508V640H0V508Z"/>
+    <g clip-path="url(#service-floor)"><path class="floor__lines floor__lines--wood s"/><path class="floor__lines floor__lines--tile s x"/></g>
+    <path d="M190 398H810V410H190ZM190 398V410L0 508V489ZM810 398V410L1000 508V489Z" fill="var(--paper)"/>
+
+    <!-- الشباك -->
+    <path d="M240 344V190a96 96 0 0 1 192 0v154Z" fill="var(--paper)"/>
+    <g clip-path="url(#service-window)">
+      <rect class="x" x="250" y="100" width="172" height="234" fill="url(#service-day)"/>
+      <circle class="x" cx="378" cy="172" r="24" fill="var(--paper)"/>
+      <path class="x" d="M240 282c40-40 80-32 112-10 34-20 58-14 80 6v60H240Z" fill="var(--mid)"/>
+      <path class="x" d="M240 306c50-26 110-22 192 4v30H240Z" fill="var(--tone)"/>
+      <g class="night x"><rect x="250" y="100" width="172" height="234" fill="#26365a"/><circle cx="372" cy="168" r="20" fill="#f7ecd2"/><circle cx="380" cy="162" r="17" fill="#26365a"/><path d="M285 160h3M305 205h3M340 140h3M330 230h3M400 220h3" stroke="#f7ecd2" stroke-width="3" stroke-linecap="round"/><path d="M240 290c50-34 130-34 192 0v50H240Z" fill="#1b2844"/></g>
+    </g>
+    <path class="s" d="M336 104v228M252 190h168M252 262h168" stroke="var(--paper)" stroke-width="7"/>
+    <path d="M230 340h212v11H230Z" fill="var(--paper)"/>
+
+    <!-- نور الشباك على الأرض -->
+    <path class="beam x" d="M262 412H410L372 600H160Z" fill="url(#service-beam)"/>
+
+    <g class="item" style="--n:0"><g>
+      <path class="s" d="M206 88H466" stroke="var(--wood-deep)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M212 90h46c4 110-2 220 6 326h-60c8-110 4-220 8-326Z" fill="var(--accent-soft)"/><path class="s" d="M226 92c2 110-4 220-6 322M242 92c1 110 0 220 4 322" stroke="var(--accent)" stroke-width="2.5" opacity=".6"/>
+      <path d="M414 90h46c4 106 0 216 8 326h-60c8-106 2-216 6-326Z" fill="var(--accent-soft)"/><path class="s" d="M428 92c2 110-4 220-6 322M444 92c1 110 0 220 4 322" stroke="var(--accent)" stroke-width="2.5" opacity=".6"/>
+    </g></g>
+
+    <!-- السجادة -->
+    <g class="item" style="--n:1"><g>
+      <path d="M440 500H766L856 592H420Z" fill="var(--accent-soft)"/><path class="s" d="M455 509H759L832 583H438Z" stroke="var(--accent)" stroke-width="3" stroke-dasharray="10 7"/>
+    </g></g>
+
+    <!-- البراويز -->
+    <g class="item" style="--n:6"><g>
+      <g stroke="var(--wood-deep)" stroke-width="5"><rect x="528" y="128" width="96" height="130" rx="3" fill="var(--paper)"/><rect x="642" y="128" width="112" height="72" rx="3" fill="var(--paper)"/><rect x="642" y="214" width="112" height="44" rx="3" fill="var(--paper)"/></g>
+      <path d="M548 240v-46a28 28 0 0 1 56 0v46Z" fill="var(--tint)"/><path d="M561 240v-38a15 15 0 0 1 30 0v38Z" fill="var(--accent)"/><circle cx="576" cy="150" r="8" fill="var(--tone)"/>
+      <path class="s" d="M658 186v-44h80v44h-28M700 186h-42M690 142v20" stroke="var(--deep)" stroke-width="3"/>
+      <path d="M660 246a14 14 0 0 1 28 0Z" fill="var(--accent-deep)"/><path d="M700 246a18 18 0 0 1 36 0Z" fill="var(--mid)"/>
+    </g></g>
+
+    <!-- الكنبة -->
+    <g class="item" style="--n:2"><g transform="translate(150 37) scale(.78)">
+      <path class="s" d="M452 540l-8 28M790 540l8 28" stroke="var(--wood-deep)" stroke-width="10" stroke-linecap="round"/>
+      <rect x="440" y="356" width="362" height="150" rx="38" fill="var(--tone)"/><path class="s" d="M621 366v100" stroke="var(--deep)" stroke-width="3" opacity=".5"/>
+      <rect x="440" y="478" width="362" height="68" rx="16" fill="var(--deep)"/>
+      <rect x="462" y="448" width="158" height="56" rx="20" fill="var(--mid)"/><rect x="622" y="448" width="158" height="56" rx="20" fill="var(--mid)"/>
+      <rect x="410" y="410" width="66" height="138" rx="32" fill="var(--tone)"/><rect x="766" y="410" width="66" height="138" rx="32" fill="var(--tone)"/>
+      <rect x="486" y="378" width="78" height="76" rx="15" fill="var(--accent)" transform="rotate(-9 525 416)"/><rect x="532" y="390" width="70" height="66" rx="14" fill="var(--paper)" transform="rotate(8 567 423)"/>
+      <path class="s x" d="M548 398l-8 50M565 400l-8 51M582 402l-8 52" stroke="var(--mid)" stroke-width="4" stroke-linecap="round"/>
+    </g></g>
+
+    <!-- الأباجورة -->
+    <g class="item" style="--n:4"><g>
+      <path class="s" d="M850 292V508M818 510h64" stroke="var(--strong)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M818 212h64l24 82H794Z" fill="var(--glow)"/><path d="M794 294h112l-3-10H797Z" fill="var(--accent)"/>
+    </g></g>
+
+    <!-- ترابيزة القهوة -->
+    <g class="item" style="--n:3"><g transform="translate(118 62) scale(.84)">
+      <path class="s" d="M548 530l-16 66M664 530l16 66M606 536v66" stroke="var(--wood-deep)" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="606" cy="532" rx="104" ry="17" fill="var(--wood-deep)"/><ellipse cx="606" cy="526" rx="104" ry="17" fill="var(--wood)"/>
+      <rect x="538" y="512" width="62" height="10" rx="3" fill="var(--paper)"/><rect x="544" y="502" width="52" height="10" rx="3" fill="var(--strong)"/>
+      <path d="M636 498h34v16a12 12 0 0 1-12 12h-10a12 12 0 0 1-12-12Z" fill="var(--paper)"/><path class="s" d="M670 503a8 8 0 0 1 0 15" stroke="var(--paper)" stroke-width="4"/>
+    </g></g>
+
+    <!-- الكرسي -->
+    <g class="item" style="--n:5"><g transform="translate(76 344)">
+      <path class="s" d="M84 214l-10 34M196 214l10 34" stroke="var(--wood-deep)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M74 130c-4-52 26-78 66-78s70 26 66 78l-8 66H82Z" fill="var(--accent)"/><path class="s" d="M112 76c-6 24-6 54-2 78M140 70v84M168 76c6 24 6 54 2 78" stroke="var(--accent-deep)" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+      <rect x="84" y="154" width="112" height="38" rx="17" fill="var(--accent-soft)"/><rect x="70" y="184" width="140" height="36" rx="14" fill="var(--accent-deep)"/>
+      <rect x="48" y="128" width="46" height="92" rx="22" fill="var(--accent)"/><rect x="186" y="128" width="46" height="92" rx="22" fill="var(--accent)"/>
+      <rect x="112" y="108" width="56" height="52" rx="11" fill="var(--paper)" transform="rotate(-7 140 134)"/>
+    </g></g>
+
+    <!-- الزرعة -->
+    <g class="item" style="--n:7"><g transform="translate(922 612)">
+      <g fill="var(--leaf)"><use href="#leaf" transform="translate(0 -92) rotate(-42) scale(1.05)"/><use href="#leaf" transform="translate(0 -92) rotate(40) scale(1.05)"/></g>
+      <g fill="var(--leaf-deep)"><use href="#leaf" transform="translate(0 -92) rotate(-4) scale(1.35)"/><use href="#leaf" transform="translate(0 -92) rotate(-76) scale(.7)"/><use href="#leaf" transform="translate(0 -92) rotate(74) scale(.7)"/></g>
+      <path d="M-40-92h80l-10 82a10 10 0 0 1-10 9h-40a10 10 0 0 1-10-9Z" fill="var(--paper)"/><path class="s" d="M-37-66h74M-34-42h68" stroke="var(--accent)" stroke-width="6"/>
+    </g></g>
+
+    <!-- الليل -->
+    <rect class="night night--shade x" width="1000" height="640" fill="#6d7799"/>
+    <g class="night x"><g class="item" style="--n:4"><g>
+      <circle cx="850" cy="270" r="270" fill="url(#service-lamp)"/><ellipse cx="850" cy="520" rx="170" ry="46" fill="url(#service-lamp)"/>
+      <path d="M818 212h64l24 82H794Z" fill="#ffe9c4"/>
+    </g></g></g>
+  </svg>
+</template>
+</section>
+
+<!-- ============ ٤) مراحل الشغل ============ -->
+<section class="section process" id="process" tabindex="-1">
+  <div class="container">
+    <h2>من خط على الورق لمكان تعيش فيه</h2>
+    <p class="lede">كمّل سكرول وشوف المخطط وهو بيتحول لبيت، بنفس الترتيب اللي بنشتغل بيه.</p>
+    <div class="process__layout">
+      <div class="process__stage">
+        <div class="plan" role="img" aria-label="مخطط شقة بيترسم ويتفرش ويتلوّن وبعدين يتحول لمجسم ثلاثي الأبعاد">
+          <div class="plan__layer"><svg viewBox="0 0 600 460">
+            <rect class="plan__shadow" x="0" y="0" width="600" height="460" rx="14"/>
+            <rect class="plan__sheet" x="0" y="0" width="600" height="460" rx="14"/>
+            <path class="plan__grid" d="M40 0v460M80 0v460M120 0v460M160 0v460M200 0v460M240 0v460M280 0v460M320 0v460M360 0v460M400 0v460M440 0v460M480 0v460M520 0v460M560 0v460M0 40h600M0 80h600M0 120h600M0 160h600M0 200h600M0 240h600M0 280h600M0 320h600M0 360h600M0 400h600M0 440h600"/>
+            <g class="plan__floor">
+              <rect x="20" y="20" width="330" height="420" fill="var(--wood-light)"/>
+              <path d="M20 62h330M20 104h330M20 146h330M20 188h330M20 230h330M20 272h330M20 314h330M20 356h330M20 398h330M130 20v42M240 62v42M90 104v42M200 146v42M300 188v42M120 230v42M230 272v42M80 314v42M190 356v42M290 398v42" stroke="var(--wood)" stroke-width="1.4"/>
+              <rect x="350" y="20" width="230" height="240" fill="var(--tint)"/>
+              <rect x="350" y="260" width="230" height="180" fill="var(--wall)"/>
+              <path d="M396 260v180M442 260v180M488 260v180M534 260v180M350 305h230M350 350h230M350 395h230" stroke="var(--line)" stroke-width="1.6"/>
+            </g>
+            <g class="plan__furniture" style="stroke-width:1.2"><rect class="fill" style="--col:var(--accent-soft)" x="66" y="52" width="224" height="170" rx="6"/><rect x="76" y="62" width="204" height="150" rx="3" fill="none" stroke="var(--accent-deep)" stroke-dasharray="5 4"/><rect class="fill" style="--col:var(--accent-soft)" x="394" y="104" width="164" height="92" rx="46"/></g>
+            <g class="plan__glow"><circle cx="190" cy="130" r="120" fill="url(#lamp-glow)"/><circle cx="472" cy="110" r="100" fill="url(#lamp-glow)"/><circle cx="460" cy="345" r="80" fill="url(#lamp-glow)"/></g>
+          </svg></div>
+
+          <div class="plan__layer" data-layer="furniture"><svg viewBox="0 0 600 460">
+            <g class="plan__furniture">
+              <!-- المعيشة -->
+              <g style="--n:1">
+                <rect class="fill" style="--col:var(--tone)" x="44" y="66" width="64" height="142" rx="12"/><rect class="fill flat" style="--col:var(--mid)" x="60" y="80" width="46" height="56" rx="8"/><rect class="fill flat" style="--col:var(--mid)" x="60" y="138" width="46" height="56" rx="8"/><rect class="fill flat" style="--col:var(--accent)" x="54" y="84" width="17" height="32" rx="6"/>
+              </g>
+              <g style="--n:1.8"><circle class="fill" style="--col:var(--wood)" cx="186" cy="137" r="32"/><circle class="fill flat" style="--col:var(--paper)" cx="178" cy="130" r="8"/><rect class="fill flat" style="--col:var(--deep)" x="190" y="138" width="17" height="12" rx="2"/></g>
+              <g style="--n:1.4"><rect class="fill" style="--col:var(--wood-deep)" x="322" y="62" width="20" height="98" rx="3"/><rect class="fill flat" style="--col:var(--ink)" x="328" y="78" width="5" height="66"/></g>
+              <g style="--n:2.2"><path class="fill" style="--col:var(--accent)" d="M206 30h52a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8h-52a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8Z"/><rect class="fill flat" style="--col:var(--accent-soft)" x="208" y="40" width="48" height="26" rx="7"/></g>
+              <!-- السفرة -->
+              <g style="--n:2.6"><g class="fill" style="--col:var(--mid)"><rect class="fill" x="98" y="282" width="28" height="22" rx="6"/><rect class="fill" x="140" y="282" width="28" height="22" rx="6"/><rect class="fill" x="182" y="282" width="28" height="22" rx="6"/><rect class="fill" x="98" y="366" width="28" height="22" rx="6"/><rect class="fill" x="140" y="366" width="28" height="22" rx="6"/><rect class="fill" x="182" y="366" width="28" height="22" rx="6"/></g><rect class="fill" style="--col:var(--wood)" x="84" y="302" width="140" height="66" rx="12"/><circle class="fill flat" style="--col:var(--leaf)" cx="154" cy="335" r="10"/></g>
+              <!-- النوم -->
+              <g style="--n:1.2"><rect class="fill" style="--col:var(--paper)" x="420" y="28" width="112" height="140" rx="8"/><rect class="fill flat" style="--col:var(--wood-deep)" x="416" y="26" width="120" height="10" rx="3"/><rect class="fill flat" style="--col:var(--accent-soft)" x="430" y="42" width="42" height="26" rx="7"/><rect class="fill flat" style="--col:var(--accent-soft)" x="480" y="42" width="42" height="26" rx="7"/><path class="fill flat" style="--col:var(--tone)" d="M420 88h112v72a8 8 0 0 1-8 8h-96a8 8 0 0 1-8-8Z"/><path class="flat" d="M420 104h112" fill="none"/></g>
+              <g style="--n:1.7"><rect class="fill" style="--col:var(--wood)" x="388" y="28" width="24" height="26" rx="4"/><rect class="fill" style="--col:var(--wood)" x="540" y="28" width="24" height="26" rx="4"/><circle class="fill flat" style="--col:var(--accent)" cx="400" cy="41" r="7"/><circle class="fill flat" style="--col:var(--accent)" cx="552" cy="41" r="7"/></g>
+              <g style="--n:2.1"><rect class="fill" style="--col:var(--wood)" x="426" y="226" width="146" height="27" rx="3"/><path class="flat" d="M474 226v27M523 226v27" fill="none"/></g>
+              <!-- المطبخ -->
+              <g style="--n:2.4"><path class="fill" style="--col:var(--mid)" d="M392 406h154V292h27v141H392Z"/><rect class="fill flat" style="--col:var(--paper)" x="551" y="330" width="18" height="38" rx="4"/><g class="flat" fill="none"><circle cx="434" cy="419" r="7"/><circle cx="456" cy="419" r="7"/></g><rect class="fill" style="--col:var(--paper)" x="358" y="402" width="32" height="31" rx="3"/></g>
+              <g style="--n:3"><rect class="fill" style="--col:var(--wood)" x="420" y="330" width="88" height="34" rx="6"/><circle class="fill" style="--col:var(--accent)" cx="442" cy="314" r="9"/><circle class="fill" style="--col:var(--accent)" cx="486" cy="314" r="9"/></g>
+              <!-- الزرع -->
+              <g style="--n:2.8"><g class="fill" style="--col:var(--leaf)"><circle class="fill" cx="44" cy="44" r="14"/><circle class="fill" cx="322" cy="414" r="17"/><circle class="fill" cx="44" cy="414" r="15"/></g><path class="flat" d="M36 38l16 12M37 50l14-13M312 406l20 16M313 422l18-17M35 407l18 14M36 421l16-15" fill="none"/></g>
+            </g>
+          </svg></div>
+
+          <div class="plan__layer" data-layer="walls"><svg viewBox="0 0 600 460">
+            <path class="plan__wall" pathLength="1" d="M90 20H20V120M20 230V440H236M296 440H580V400M580 310V170M580 90V20H270M350 15V172M350 226V260H585M350 330V440"/>
+            <path class="plan__wall plan__wall--thin" pathLength="1" d="M20 120V230M580 400V310M580 170V90M270 20H90"/>
+          </svg></div>
+        </div>
+      </div>
+      <ol class="process__steps">
+        <li class="step is-active"><span class="step__no">1</span><h3>نفهم احتياجك</h3><p>بنتكلم عن طريقة حياتك وذوقك وميزانيتك، وبنقرا مخطط المكان زي ما هو.</p></li>
+        <li class="step"><span class="step__no">2</span><h3>نوزّع المساحة</h3><p>بحط العفش في مكانه وأدرس الحركة، لحد ما كل متر يبقى له لازمة.</p></li>
+        <li class="step"><span class="step__no">3</span><h3>نختار الألوان والخامات</h3><p>بنحدد الاستايل مع بعض، وبجمّع الألوان والخامات في لوحة واحدة تشوفها قدامك.</p></li>
+        <li class="step"><span class="step__no">4</span><h3>تشوفه قبل ما يتنفذ</h3><p>المخطط بيتحول لمشاهد ثلاثية الأبعاد، بالإضاءة والتفاصيل كاملة.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ٥) من أنا ============ -->
+<section class="section about" id="about" tabindex="-1">
+  <div class="container about__layout">
+    <div>
+      <p class="about__name">أحمد محمد، مصمم داخلي ومؤسس <bdi>AMStudio</bdi></p>
+      <h2>بهتم بالتفاصيل قبل الشكل النهائي</h2>
+      <p class="lede">التصميم الناجح مش مجرد صورة حلوة. هو مساحة متخططة صح، بتخدم أصحابها وشبه ذوقهم. عشان كده ببدأ بفهم إزاي هتستخدم المكان، وبعدها أشتغل على التوزيع والخامات والشكل النهائي.</p>
+      <ul class="about__values">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-ruler"/></svg><strong>فهم المساحة</strong><span>قراية المخطط واحتياجات اللي هيعيش فيه</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-lightbulb"/></svg><strong>حلول عملية</strong><span>استغلال ذكي لكل جزء في المكان</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><strong>هوية متناسقة</strong><span>ألوان وخامات وإضاءة ماشية مع بعض</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><strong>عين على التفاصيل</strong><span>من أول التوزيع لحد آخر لمسة</span></li>
+      </ul>
+    </div>
+    <svg class="about__art" viewBox="0 0 640 540" role="img" aria-label="مكتب مصمم عليه لابتوب ومخططات وأقلام وعينات ألوان">
+      <!-- لوحة الأفكار -->
+      <rect x="70" y="24" width="400" height="236" rx="8" fill="var(--wood)"/><rect x="82" y="36" width="376" height="212" rx="3" fill="var(--tint)"/>
+      <g transform="rotate(-2 190 130)"><rect x="104" y="58" width="172" height="136" rx="3" fill="var(--paper)"/><path d="M122 176V78h136v98h-40M192 176h-70M192 78v38M192 138v38M192 130h22M238 130h20" fill="none" stroke="var(--strong)" stroke-width="4"/><rect x="134" y="90" width="22" height="40" rx="4" fill="var(--mid)"/><rect x="208" y="88" width="36" height="28" rx="4" fill="var(--accent)"/><circle cx="160" cy="154" r="10" fill="var(--wood)"/><circle cx="190" cy="64" r="6" fill="var(--accent-deep)"/></g>
+      <g transform="rotate(3 350 120)"><rect x="304" y="56" width="92" height="112" rx="3" fill="var(--paper)"/><rect x="313" y="65" width="74" height="76" fill="var(--accent-soft)"/><path d="M332 141v-34a18 18 0 0 1 36 0v34Z" fill="var(--tone)"/><circle cx="350" cy="60" r="6" fill="var(--strong)"/></g>
+      <g><rect x="306" y="186" width="34" height="44" rx="3" fill="var(--strong)"/><rect x="342" y="186" width="34" height="44" rx="3" fill="var(--tone)"/><rect x="378" y="186" width="34" height="44" rx="3" fill="var(--accent)"/><rect x="414" y="186" width="30" height="44" rx="3" fill="var(--paper)"/></g>
+      <rect x="412" y="72" width="36" height="42" fill="var(--accent-soft)" transform="rotate(6 430 92)"/><path d="M420 86h20M419 96h15" stroke="var(--accent-deep)" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- المكتب -->
+      <ellipse cx="320" cy="530" rx="300" ry="9" fill="var(--wall-shade)"/>
+      <path d="M84 418 70 528M556 418l14 110" stroke="var(--wood-deep)" stroke-width="13" stroke-linecap="round"/>
+      <rect x="396" y="418" width="136" height="62" rx="6" fill="var(--wood-light)"/><path d="M448 449h32" stroke="var(--wood-deep)" stroke-width="5" stroke-linecap="round"/>
+      <rect x="34" y="402" width="572" height="20" rx="8" fill="var(--wood)"/>
+      <!-- لابتوب -->
+      <rect x="196" y="268" width="212" height="128" rx="10" fill="var(--strong)"/><rect x="205" y="277" width="194" height="110" rx="4" fill="var(--paper)"/>
+      <path d="M205 277h194v72H205Z" fill="var(--mid)"/><path d="M205 349h194v38H205Z" fill="var(--wood-light)"/>
+      <rect x="222" y="291" width="38" height="42" rx="19" fill="var(--accent-soft)"/><rect x="282" y="318" width="92" height="30" rx="11" fill="var(--deep)"/><rect x="274" y="334" width="108" height="24" rx="9" fill="var(--tone)"/><rect x="312" y="288" width="32" height="20" fill="var(--paper)"/><ellipse cx="326" cy="371" rx="56" ry="7" fill="var(--accent-soft)"/><path d="M236 366v-26" stroke="var(--leaf-deep)" stroke-width="3"/><circle cx="236" cy="338" r="11" fill="var(--leaf)"/>
+      <path d="M172 394h260l-8 10H180Z" fill="var(--mid)"/>
+      <!-- أقلام -->
+      <path d="M100 352l-10-54M114 350v-66M128 352l12-50" stroke-width="7" stroke-linecap="round" stroke="var(--accent)"/><path d="M114 350v-66" stroke-width="7" stroke-linecap="round" stroke="var(--deep)"/><path d="M90 346h48l-4 56H94Z" fill="var(--paper)"/><path d="M92 366h44" stroke="var(--mid)" stroke-width="5"/>
+      <!-- كوباية -->
+      <path d="M452 366h38v24a12 12 0 0 1-12 12h-14a12 12 0 0 1-12-12Z" fill="var(--accent)"/><path d="M490 372a9 9 0 0 1 0 18" fill="none" stroke="var(--accent)" stroke-width="5"/>
+      <!-- أباجورة المكتب -->
+      <path class="lamp-arm" d="M560 400 530 300l54-86" fill="none" stroke="var(--strong)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="530" cy="300" r="8" fill="var(--strong)"/><path d="M530 402h60a30 14 0 0 0-60 0Z" fill="var(--strong)"/>
+      <path d="M598 196 556 176c-26 6-40 26-42 46l60 30c16-14 26-34 24-56Z" fill="var(--accent)"/><path d="M514 222l60 30-6 8-58-28Z" fill="var(--accent-soft)"/>
+      <!-- زرعة -->
+      <g transform="translate(34 462)"><g fill="var(--leaf)"><use href="#leaf" transform="rotate(-36) scale(.9)"/><use href="#leaf" transform="rotate(34) scale(.95)"/></g><g fill="var(--leaf-deep)"><use href="#leaf" transform="rotate(-2) scale(1.15)"/><use href="#leaf" transform="rotate(-66) scale(.62)"/><use href="#leaf" transform="rotate(64) scale(.66)"/></g><path d="M-30-6h60l-7 66a8 8 0 0 1-8 7h-30a8 8 0 0 1-8-7Z" fill="var(--paper)"/><path d="M-28 14h56" stroke="var(--accent)" stroke-width="6"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ ٦) التواصل ============ -->
+<section class="contact" id="contact" tabindex="-1">
+  <div class="container">
+    <div class="contact__panel">
+      <div class="contact__main">
+        <h2>عندك مساحة محتاجة فكرة؟</h2>
+        <p class="lede">اختار نوع المساحة، وهتلاقي رسالة واتساب جاهزة تبعتهالي على طول.</p>
+        <form data-brief>
+          <fieldset class="choice"><legend>المساحة إيه؟</legend>
+            <div class="choice__options">
+              <label><input type="radio" name="space" value="شقة أو بيت"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>شقة أو بيت</label>
+              <label><input type="radio" name="space" value="أوضة واحدة"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>أوضة واحدة</label>
+              <label><input type="radio" name="space" value="محل أو كافيه"><svg class="icon" aria-hidden="true"><use href="#i-store"/></svg>محل أو كافيه</label>
+              <label><input type="radio" name="space" value="مكتب"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>مكتب</label>
+            </div>
+          </fieldset>
+        </form>
+        <a class="btn btn--primary contact__send" data-whatsapp href="https://wa.me/201200626327" target="_blank" rel="noopener"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-whatsapp"/></svg>ابعت على واتساب</a>
+        <ul class="channels">
+          <li><a href="tel:+201200626327"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><bdi dir="ltr">0120 062 6327</bdi></a></li>
+          <li><a href="mailto:ahmedkomehadesigns@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><bdi dir="ltr">ahmedkomehadesigns@gmail.com</bdi></a></li>
+          <li><a href="https://www.instagram.com/ahmed_mohamed_designs" target="_blank" rel="noopener"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-instagram"/></svg>انستجرام</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61573258990983" target="_blank" rel="noopener"><svg class="icon icon--brand" aria-hidden="true"><use href="#i-facebook"/></svg>فيسبوك</a></li>
+        </ul>
+      </div>
+      <!-- الباب: بيفتح على المساحة اللي الزائر اختارها. data-space لازم يطابق value بتاع الاختيار -->
+      <div class="contact__art door" data-door aria-hidden="true">
+        <!-- الإطار والمساحات اللي ورا الباب -->
+        <svg class="door__back" viewBox="0 0 440 500">
+          <defs><clipPath id="door-hole"><path d="M100 474V194a120 120 0 0 1 240 0v280Z"/></clipPath><clipPath id="door-mask" clipPathUnits="objectBoundingBox"><path transform="scale(.00227273 .002)" d="M100 474V194a120 120 0 0 1 240 0v280Z"/></clipPath></defs>
+          <path d="M84 474V194a136 136 0 0 1 272 0v280Z" fill="var(--paper)"/>
+          <g clip-path="url(#door-hole)">
+            <path d="M100 74h240v400H100Z" fill="var(--glow)"/>
+
+            <!-- شقة أو بيت: ليفنج -->
+            <g class="space" data-space="شقة أو بيت">
+              <path d="M100 74h240v340H100Z" fill="var(--glow)"/><path d="M100 408h240v66H100Z" fill="var(--wood)"/><path d="M100 402h240v7H100Z" fill="var(--paper)"/>
+              <path d="M100 440h240M160 409v31M262 409v31M206 440v34" stroke="var(--wood-deep)" stroke-opacity=".4" stroke-width="2"/>
+              <g fill="var(--paper)" stroke="var(--wood-deep)" stroke-width="4"><path d="M146 206h50v66h-50ZM208 206h42v30h-42ZM208 246h42v26h-42Z"/></g>
+              <path d="M158 262v-18a13 13 0 0 1 26 0v18Z" fill="var(--mid)"/><circle cx="171" cy="221" r="6" fill="var(--accent)"/><path d="M216 214h26v14h-26ZM229 214v14" fill="none" stroke="var(--strong)" stroke-width="2"/><path d="M219 266a10 10 0 0 1 20 0Z" fill="var(--accent)"/>
+              <circle cx="288" cy="270" r="74" fill="url(#lamp-glow)"/>
+              <ellipse cx="214" cy="454" rx="92" ry="13" fill="var(--accent-soft)"/><ellipse cx="214" cy="454" rx="80" ry="9" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"/>
+              <path d="M288 276v170M274 447h28" stroke="var(--strong)" stroke-width="5" stroke-linecap="round"/><path d="M274 238h28l10 40h-48Z" fill="var(--accent)"/>
+              <path d="M150 432v14M250 432v14" stroke="var(--wood-deep)" stroke-width="6" stroke-linecap="round"/>
+              <rect x="142" y="340" width="116" height="80" rx="18" fill="var(--tone)"/><path d="M200 344v46" stroke="var(--deep)" stroke-width="2"/>
+              <rect x="150" y="388" width="100" height="26" rx="9" fill="var(--mid)"/><path d="M200 390v22" stroke="var(--deep)" stroke-width="2"/><rect x="144" y="410" width="112" height="26" rx="8" fill="var(--deep)"/>
+              <rect x="130" y="372" width="24" height="64" rx="11" fill="var(--tone)"/><rect x="246" y="372" width="24" height="64" rx="11" fill="var(--tone)"/>
+              <rect x="158" y="358" width="32" height="32" rx="7" fill="var(--accent)" transform="rotate(-10 174 374)"/><rect x="212" y="360" width="30" height="30" rx="7" fill="var(--paper)" transform="rotate(9 227 375)"/>
+            </g>
+
+            <!-- أوضة واحدة: نوم -->
+            <g class="space" data-space="أوضة واحدة">
+              <path d="M100 74h240v340H100Z" fill="var(--tint)"/><path d="M100 408h240v66H100Z" fill="var(--wood)"/><path d="M100 402h240v7H100Z" fill="var(--paper)"/>
+              <path d="M100 440h240M150 409v31M290 409v31" stroke="var(--wood-deep)" stroke-opacity=".4" stroke-width="2"/>
+              <path d="M178 284v-76a42 42 0 0 1 84 0v76Z" fill="var(--paper)"/><path d="M186 278v-70a34 34 0 0 1 68 0v70Z" fill="#33456f"/><circle cx="234" cy="208" r="11" fill="#f6ecd4"/><g fill="#f6ecd4"><circle cx="202" cy="204" r="2"/><circle cx="210" cy="232" r="1.6"/><circle cx="240" cy="248" r="2"/><circle cx="198" cy="256" r="1.6"/></g><path d="M220 174v104M186 234h68" stroke="var(--paper)" stroke-width="5"/><path d="M172 281h96v8h-96Z" fill="var(--paper)"/>
+              <circle cx="298" cy="350" r="62" fill="url(#lamp-glow)"/><circle cx="142" cy="350" r="62" fill="url(#lamp-glow)"/>
+              <g id="night-side"><path d="M282 396h34v50h-34Z" fill="var(--wood-deep)"/><path d="M286 402h26v16h-26ZM286 423h26v16h-26Z" fill="var(--wood-light)"/><path d="M299 376v20M291 395h16" stroke="var(--strong)" stroke-width="4" stroke-linecap="round"/><path d="M290 350h18l6 27h-30Z" fill="var(--accent)"/></g>
+              <use href="#night-side" transform="translate(440 0) scale(-1 1)"/>
+              <path d="M164 440v14M276 440v14" stroke="var(--wood-deep)" stroke-width="7" stroke-linecap="round"/>
+              <rect x="158" y="318" width="124" height="110" rx="20" fill="var(--deep)"/><path d="M190 324v60M220 322v60M250 324v60" stroke="var(--strong)" stroke-opacity=".45" stroke-width="2"/>
+              <rect x="168" y="362" width="48" height="30" rx="10" fill="var(--paper)"/><rect x="224" y="362" width="48" height="30" rx="10" fill="var(--paper)"/><rect x="202" y="370" width="36" height="24" rx="8" fill="var(--accent)"/>
+              <path d="M158 402a14 14 0 0 1 14-14h96a14 14 0 0 1 14 14v38a8 8 0 0 1-8 8H166a8 8 0 0 1-8-8Z" fill="var(--tone)"/><path d="M158 402a14 14 0 0 1 14-14h96a14 14 0 0 1 14 14v6H158Z" fill="var(--paper)"/><path d="M158 420h124v10H158Z" fill="var(--accent-soft)"/>
+            </g>
+
+            <!-- محل أو كافيه -->
+            <g class="space" data-space="محل أو كافيه">
+              <path d="M100 74h240v340H100Z" fill="var(--deep)"/><path d="M100 408h240v66H100Z" fill="var(--wood-light)"/>
+              <path d="M100 440h240M136 408l-16 66M192 408l-8 66M248 408l8 66M304 408l16 66" stroke="var(--wood-deep)" stroke-opacity=".4" stroke-width="2"/>
+              <g fill="url(#lamp-glow)"><circle cx="164" cy="206" r="58"/><circle cx="220" cy="180" r="58"/><circle cx="276" cy="206" r="58"/></g>
+              <path d="M164 74v112M220 74v86M276 74v112" stroke="var(--ink)" stroke-width="3"/><g fill="var(--accent)"><path d="M146 206a18 20 0 0 1 36 0ZM202 180a18 20 0 0 1 36 0ZM258 206a18 20 0 0 1 36 0Z"/></g><g fill="var(--paper)"><circle cx="164" cy="208" r="6"/><circle cx="220" cy="182" r="6"/><circle cx="276" cy="208" r="6"/></g>
+              <path d="M134 290h172v7H134Z" fill="var(--wood)"/><g fill="var(--paper)"><path d="M144 274h18v10a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6ZM168 274h18v10a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6Z"/><path d="M268 262h14v28h-14Z"/></g><path d="M200 258h12v32h-12Z" fill="var(--accent)"/><path d="M216 266h12v24h-12Z" fill="var(--mid)"/><path d="M250 266h14v24h-14Z" fill="var(--accent-soft)"/><path d="M286 270h12v20h-12Z" fill="var(--mid)"/>
+              <path d="M236 322h48v42h-48Z" fill="var(--strong)"/><path d="M232 318h56v8h-56Z" fill="var(--paper)"/><path d="M246 334h28v10h-28Z" fill="var(--mid)"/><path d="M252 344v7M268 344v7" stroke="var(--paper)" stroke-width="4"/><path d="M247 353h10v9h-10ZM263 353h10v9h-10Z" fill="var(--paper)"/>
+              <path d="M150 362a24 24 0 0 1 48 0Z" fill="var(--paper)" fill-opacity=".45"/><path d="M160 362a14 12 0 0 1 28 0Z" fill="var(--accent)"/><circle cx="174" cy="337" r="4" fill="var(--paper)"/>
+              <path d="M136 372h168v76H136Z" fill="var(--wood)"/><path d="M157 372v76M178 372v76M199 372v76M220 372v76M241 372v76M262 372v76M283 372v76" stroke="var(--wood-deep)" stroke-width="2"/><path d="M128 362h184v12H128Z" fill="var(--wood-deep)"/>
+              <g id="bar-stool"><path d="M166 404l-10 56M190 404l10 56M160 438h36" stroke="var(--strong)" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="154" y="394" width="48" height="13" rx="6.5" fill="var(--accent-soft)"/></g><use href="#bar-stool" x="84"/>
+            </g>
+
+            <!-- مكتب -->
+            <g class="space" data-space="مكتب">
+              <path d="M100 74h240v340H100Z" fill="var(--wall)"/><path d="M100 408h240v66H100Z" fill="var(--wood)"/><path d="M100 402h240v7H100Z" fill="var(--paper)"/>
+              <path d="M100 440h240M170 409v31M276 409v31" stroke="var(--wood-deep)" stroke-opacity=".4" stroke-width="2"/>
+              <path d="M136 232h168v7H136ZM136 294h168v7H136Z" fill="var(--wood-deep)"/>
+              <path d="M146 192h12v40h-12Z" fill="var(--strong)"/><path d="M160 200h10v32h-10Z" fill="var(--accent)"/><path d="M172 188h14v44h-14Z" fill="var(--tone)"/><path d="M190 200l9-3 10 32-9 3Z" fill="var(--accent-deep)"/><path d="M232 208h30v24h-30Z" fill="var(--paper)" stroke="var(--wood-deep)" stroke-width="3"/><path d="M238 229a9 9 0 0 1 18 0Z" fill="var(--mid)"/><path d="M276 218h18l-3 14h-12Z" fill="var(--paper)"/><g fill="var(--leaf)" transform="translate(285 219)"><use href="#leaf" transform="scale(.26)"/><use href="#leaf" transform="rotate(48) scale(.22)"/><use href="#leaf" transform="rotate(-48) scale(.22)"/></g>
+              <path d="M146 278h40v16h-40Z" fill="var(--accent-soft)"/><path d="M150 266h32v12h-32Z" fill="var(--tone)"/><path d="M244 256h11v38h-11Z" fill="var(--accent)"/><path d="M257 262h12v32h-12Z" fill="var(--strong)"/><path d="M271 254h10v40h-10Z" fill="var(--mid)"/><path d="M283 264h12v30h-12Z" fill="var(--accent-deep)"/>
+              <circle cx="164" cy="352" r="46" fill="url(#lamp-glow)"/>
+              <path d="M148 384v70M292 384v70" stroke="var(--wood-deep)" stroke-width="8" stroke-linecap="round"/><path d="M252 384h46v40h-46Z" fill="var(--wood-light)"/><path d="M269 396h12M269 414h12" stroke="var(--wood-deep)" stroke-width="3" stroke-linecap="round"/><path d="M252 404h46" stroke="var(--wood-deep)" stroke-width="2"/>
+              <path d="M152 374h26" stroke="var(--strong)" stroke-width="5" stroke-linecap="round"/><path d="M165 373v-22l-9-14" stroke="var(--strong)" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M142 340l22-13 9 16-26 9Z" fill="var(--accent)"/>
+              <path d="M194 326h60v44h-60Z" fill="var(--strong)"/><path d="M199 331h50v34h-50Z" fill="var(--mid)"/><path d="M208 358v-10a8 8 0 0 1 16 0v10ZM229 344h13v14h-13Z" fill="var(--paper)"/><path d="M224 370v6" stroke="var(--strong)" stroke-width="8"/><path d="M272 362h16v13h-16Z" fill="var(--paper)"/>
+              <path d="M134 375h172v11H134Z" fill="var(--wood-deep)"/>
+              <path d="M220 430v22M198 460l22-10 22 10" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="194" y="392" width="52" height="38" rx="14" fill="var(--tone)"/><rect x="190" y="426" width="60" height="13" rx="6.5" fill="var(--deep)"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- ضلفتين الباب -->
+        <div class="door__leaves"><svg class="door__leaf door__leaf--start" viewBox="0 0 440 500"><g id="door-leaf"><path d="M100 474V194A120 120 0 0 1 220 74v400Z" fill="var(--strong)"/><path d="M118 246v-52c0-46 34-88 84-98v150ZM118 266h84v188h-84Z" fill="none" stroke="var(--deep)" stroke-width="4" stroke-linejoin="round"/><path d="M219 76v398" stroke="var(--deep)" stroke-width="2"/></g><circle cx="208" cy="318" r="6" fill="var(--accent)"/></svg>
+        <svg class="door__leaf door__leaf--end" viewBox="0 0 440 500"><g transform="translate(440 0) scale(-1 1)"><use href="#door-leaf"/><circle cx="208" cy="318" r="6" fill="var(--accent)"/></g></svg></div>
+
+        <!-- الدعاسة والزرع ونور الحيطة -->
+        <svg class="door__front" viewBox="0 0 440 500">
+          <path class="door__spill" d="M100 474h240l44 30H56Z" fill="var(--glow)"/>
+          <path d="M132 480h176l22 16H110Z" fill="var(--accent)"/><path d="M146 488h148" stroke="var(--accent-soft)" stroke-width="4" stroke-dasharray="12 8"/>
+          <g transform="translate(388 414)"><g fill="var(--leaf)"><use href="#leaf" transform="rotate(-34)"/><use href="#leaf" transform="rotate(38)"/></g><g fill="var(--leaf-deep)"><use href="#leaf" transform="rotate(2) scale(1.2)"/><use href="#leaf" transform="rotate(-62) scale(.7)"/><use href="#leaf" transform="rotate(66) scale(.7)"/></g><path d="M-32-6h64l-8 70a8 8 0 0 1-8 7h-32a8 8 0 0 1-8-7Z" fill="var(--paper)"/><path d="M-30 14h60" stroke="var(--tone)" stroke-width="6"/></g>
+          <circle cx="42" cy="196" r="62" fill="url(#lamp-glow)"/><path d="M26 178h32l6 40H20Z" fill="var(--accent)"/><path d="M42 160v18" stroke="var(--strong)" stroke-width="5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a class="logo logo--full" href="#home" aria-label="AMStudio، ارجع لأول الصفحة"><svg aria-hidden="true"><use href="#logo-mark"/></svg><span>AMStudio<small>Interior Design</small></span></a>
+    <p>© 2026 أحمد محمد. كل الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<!-- نافذة تفاصيل المشروع: بتتملي من js/projects.js -->
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title" data-lenis-prevent>
+  <div class="viewer__media">
+    <img data-viewer="image" src="data:," alt="">
+    <button class="round-btn viewer__prev" type="button" data-viewer="prev" aria-label="الصورة اللي قبلها"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+    <button class="round-btn viewer__next" type="button" data-viewer="next" aria-label="الصورة اللي بعدها"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+    <span class="viewer__count" data-viewer="count" aria-live="polite"></span>
+  </div>
+  <div class="viewer__body">
+    <button class="round-btn viewer__close" type="button" data-viewer="close" aria-label="اقفل"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h2 id="viewer-title" data-viewer="title"></h2>
+    <p class="viewer__caption" data-viewer="caption"></p>
+    <div class="viewer__thumbs" data-viewer="thumbs"></div>
+  </div>
+</dialog>
+</body>
+</html>
