@@ -1,0 +1,98 @@
+/* ==========================================================================
+   الدارك مود: نفس ألوان الموقع بس بالليل. الدرجات محسوبة من --brand و--accent
+   اللي في theme.css، فأي لون دهان بيشتغل معاه لوحده.
+   لو مش عايزه: امسح سطر dark.css وسطر dark.js وزرار mode-btn من index.html
+   ========================================================================== */
+.mode-btn { display: none; flex: none; place-items: center; width: 46px; height: 46px; border-radius: 50%; transition: background-color 0.25s; }
+.mode-btn:hover { background: color-mix(in srgb, var(--mid) 28%, transparent); }
+.mode-btn .icon { width: 23px; height: 23px; }
+.mode-btn .mode-btn__sun, [data-mode="dark"] .mode-btn__moon { display: none; }
+[data-mode="dark"] .mode-btn__sun { display: block; }
+.stars { display: none; }
+
+/* التبديل بيبقى ناعم في المتصفحات اللي بتدعمه */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+@media (min-width: 861px) {
+  .nav { margin-inline-start: auto; }
+}
+@media (max-width: 860px) {
+  .header__inner { gap: 0.4rem; }
+  .menu-btn { order: 2; }
+  .mode-btn { margin-inline-start: auto; }
+}
+
+@supports (color: oklch(from red l c h)) {
+  .js .mode-btn { display: grid; }
+
+  [data-mode="dark"] {
+    color-scheme: dark;
+    --paper: oklch(from var(--brand) 0.205 calc(c * 0.3) h);
+    --wall: oklch(from var(--brand) 0.25 calc(c * 0.5) h);
+    --wall-shade: oklch(from var(--brand) 0.31 calc(c * 0.5) h);
+    --tint: oklch(from var(--brand) 0.33 calc(c * 0.6) h);
+    --line: oklch(from var(--brand) 0.38 calc(c * 0.5) h);
+    --mid: oklch(from var(--brand) 0.54 calc(c * 0.75) h);
+    --tone: oklch(from var(--brand) 0.62 c h);
+    --deep: oklch(from var(--brand) 0.74 c h);
+    --strong: oklch(from var(--brand) 0.83 calc(c * 0.9) h);
+    --strong-hover: oklch(from var(--brand) 0.89 calc(c * 0.8) h);
+    --ink: oklch(from var(--brand) 0.95 calc(c * 0.2) h);
+    --ink-soft: oklch(from var(--brand) 0.8 calc(c * 0.3) h);
+    --accent-soft: oklch(from var(--accent) 0.38 calc(c * 0.5) h);
+    --accent-deep: oklch(from var(--accent) 0.74 c h);
+
+    /* الأرضية بالليل */
+    --wood-light: #6b563f;
+    --wood: #5c4934;
+    --wood-deep: #463626;
+  }
+
+  /* الرسومات: ألوانها الأصلية بعد ما النور هدي، مش معكوسة */
+  [data-mode="dark"] :is(.room, .about__art, .contact__art, .plan) {
+    --paper: oklch(from var(--brand) 0.87 calc(c * 0.2) h);
+    --wall: oklch(from var(--brand) 0.76 calc(c * 0.4) h);
+    --wall-shade: oklch(from var(--brand) 0.19 calc(c * 0.4) h);
+    --tint: oklch(from var(--brand) 0.6 calc(c * 0.7) h);
+    --line: oklch(from var(--brand) 0.66 calc(c * 0.5) h);
+    --mid: oklch(from var(--brand) 0.63 calc(c * 0.95) h);
+    --tone: oklch(from var(--brand) 0.54 c h);
+    --deep: oklch(from var(--brand) 0.45 calc(c * 1.05) h);
+    --strong: oklch(from var(--brand) 0.36 calc(c * 1.1) h);
+    --ink: oklch(from var(--brand) 0.26 calc(c * 0.7) h);
+    --accent-soft: oklch(from var(--accent) 0.76 calc(c * 0.6) h);
+    --accent-deep: oklch(from var(--accent) 0.6 calc(c * 1.05) h);
+    --wood-light: #cdb796;
+    --wood: #b08f69;
+    --wood-deep: #8d6c49;
+    --leaf: #6b8f70;
+    --leaf-deep: #4b6f55;
+    --cat: #d39d68;
+    --cat-deep: #ab7746;
+  }
+
+  /* ---------- أول شاشة ---------- */
+  [data-mode="dark"] .room .pole { stroke: var(--mid); }
+  [data-mode="dark"] .stars { display: block; }
+  [data-mode="dark"] .room #sky stop:first-child { stop-color: #1c2744; }
+  [data-mode="dark"] .room #sky stop:last-child { stop-color: #46527a; }
+  [data-mode="dark"] .room .view { --paper: #f6ecd4; --mid: #34415f; --tone: #263350; --deep: #1a2540; --strong: #151e36; }
+  [data-mode="dark"] .room .moonlight { opacity: 0.16; }
+  [data-mode="dark"] #lamp-glow stop { stop-color: #ffbf7d; }
+  [data-mode="dark"] #lamp-glow stop:first-child { stop-opacity: 0.6; }
+  [data-mode="dark"] .paint__card { box-shadow: 0 0 0 1px var(--line); }
+  [data-mode="dark"] .paint__card[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--strong); }
+
+  /* ---------- باقي الأقسام ---------- */
+  [data-mode="dark"] .project__frame img, [data-mode="dark"] .viewer__media img { filter: brightness(0.92); }
+  [data-mode="dark"] .viewer::backdrop { background: rgb(0 0 0 / 0.62); }
+  [data-mode="dark"] .step.is-active .step__no { color: #22302a; }
+  [data-mode="dark"] .plan__shadow { fill: #000; }
+  [data-mode="dark"] .about__art .lamp-arm { stroke: var(--mid); }
+}
+
+/* شاشات أصغر: دواير الدهان من غير الإطار بتاع الكمبيوتر */
+@media (max-width: 860px) {
+  [data-mode="dark"] .paint__card, [data-mode="dark"] .paint__card[aria-pressed="true"] { box-shadow: none; }
+}

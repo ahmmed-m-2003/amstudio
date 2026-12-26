@@ -1,0 +1,109 @@
+.services [hidden] { display: none !important; }
+@property --split { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
+
+.services { background: var(--wall); }
+html:not(.js) .services__view { display: none; }
+/* القسم كله ييجي في شاشة واحدة على الكمبيوتر */
+@media (min-width: 861px) {
+  .services.section { padding-block: clamp(3rem, 6vw, 5.5rem); }
+  .services__view { width: 100%; max-width: max(500px, (100svh - 27rem) * 1.5625); justify-self: end; }
+}
+.services__layout { display: grid; grid-template-columns: minmax(250px, 0.52fr) 1fr; gap: clamp(1.5rem, 3.5vw, 3.5rem); align-items: start; margin-top: clamp(1.8rem, 3.5vw, 3rem); }
+
+/* ---------- الخدمات ---------- */
+.services__list { display: grid; gap: 0.6rem; }
+.pick { display: block; width: 100%; padding: 1.25rem 1.4rem; border-radius: 20px; text-align: start; transition: background-color 0.3s; }
+.pick:hover { background: color-mix(in srgb, var(--paper) 55%, transparent); }
+.pick[aria-pressed="true"] { background: var(--paper); }
+.pick__name { display: flex; align-items: center; gap: 0.75rem; font: 600 var(--text-h3)/1.45 var(--font-display); }
+.pick__name::before { content: ""; flex: none; width: 12px; height: 22px; border-radius: 6px 6px 0 0; background: var(--mid); transition: background-color 0.3s, height 0.3s var(--ease); }
+.pick[aria-pressed="true"] .pick__name::before { height: 30px; background: var(--accent); }
+.pick__text { display: block; margin-top: 0.35rem; padding-inline-start: calc(12px + 0.75rem); color: var(--ink-soft); line-height: 1.75; }
+
+/* ---------- الأوضة ---------- */
+.stage {
+  --room-wall: color-mix(in oklab, var(--paint-sage) 48%, #fff);
+  --floor: #ecd8bd; --floor-line: #d2b088;
+  position: relative; overflow: hidden; aspect-ratio: 1000 / 640; border-radius: 26px; background: var(--paper);
+  --split: 100%; transition: --split 0.9s var(--ease);
+}
+.stage[data-service="render"] { --split: var(--at, 56%); }
+.stage.is-dragging { transition: none; }
+.stage[data-floor="walnut"] { --floor: #a57c5a; --floor-line: #7f5b3e; }
+.stage[data-floor="tile"] { --floor: #f1efe9; --floor-line: #cfcbc0; }
+
+.stage__layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage__layer--color { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.stage__layer .s { fill: none; }
+.ceiling { fill: color-mix(in oklab, var(--room-wall) 18%, #fff); }
+.wall { fill: var(--room-wall); }
+.wall--side { fill: color-mix(in oklab, var(--room-wall) 91%, #2c3a33); }
+.floor { fill: var(--floor); }
+.floor__lines { stroke: var(--floor-line); stroke-width: 1.6; }
+.wall, .ceiling, .floor, .floor__lines { transition: fill 0.5s, stroke 0.5s, opacity 0.5s; }
+.floor__lines--tile, [data-floor="tile"] .floor__lines--wood { opacity: 0; }
+[data-floor="tile"] .floor__lines--tile { opacity: 1; }
+
+/* العفش بيدخل قطعة قطعة */
+.item { transition: opacity 0.45s ease, transform 0.75s var(--ease); transition-delay: calc(var(--n) * 110ms); }
+.is-empty .item { opacity: 0; transform: translateY(-46px); transition-duration: 0.3s; transition-delay: calc((7 - var(--n)) * 35ms); }
+
+/* نهار وليل */
+.night { opacity: 0; transition: opacity 0.8s; }
+[data-light="night"] .night { opacity: 1; }
+.night--shade { mix-blend-mode: multiply; }
+[data-light="night"] .night--shade { opacity: 0.78; }
+.beam { transition: opacity 0.8s; }
+[data-light="night"] .beam { opacity: 0; }
+
+/* نسخة الخطوط */
+.stage__layer--line { background: var(--paper); }
+.stage__layer--line .x { display: none; }
+.stage__layer--line :is(path, rect, circle, ellipse, use) { fill: var(--paper); stroke: var(--strong); stroke-width: 2; stroke-linejoin: round; opacity: 1; }
+.stage__layer--line .s { fill: none; }
+.stage__layer--line :is(.wall, .ceiling, .floor) { fill: none; }
+.stage__layer--line .sheet { fill: url(#service-grid); stroke: none; }
+.stage__layer--line .floor__lines { stroke: var(--mid); stroke-width: 1; }
+.stage:not([data-service="render"]) .stage__layer--line { visibility: hidden; transition: visibility 0s 0.9s; }
+
+/* الخط اللي بيتسحب */
+.stage__handle, .stage__tag, .stage__range { visibility: hidden; opacity: 0; transition: opacity 0.35s; }
+.stage[data-service="render"] :is(.stage__handle, .stage__tag) { visibility: visible; opacity: 1; }
+.stage[data-service="render"] .stage__range { visibility: visible; }
+.stage__handle { position: absolute; inset-block: 0; left: var(--split); width: 4px; margin-left: -2px; background: var(--paper); box-shadow: 0 0 0 1px var(--strong); pointer-events: none; }
+.stage__handle i { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--strong); translate: -50% -50%; }
+.stage__handle i::before, .stage__handle i::after { content: ""; grid-area: 1 / 1; width: 10px; height: 10px; border: solid var(--paper); border-width: 0 0 2.5px 2.5px; }
+.stage__handle i::before { transform: translateX(-8px) rotate(45deg); }
+.stage__handle i::after { transform: translateX(8px) rotate(-135deg); }
+.stage:has(.stage__range:focus-visible) .stage__handle i { outline: 3px solid var(--accent); outline-offset: 3px; }
+.stage__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: ew-resize; touch-action: pan-y; }
+.stage__tag { position: absolute; top: 1rem; padding: 0.1rem 0.95rem; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: var(--text-sm); font-weight: 500; pointer-events: none; }
+.stage__tag--line { right: 1rem; box-shadow: 0 0 0 1px var(--line); }
+.stage__tag--color { left: 1rem; }
+
+/* ---------- التحكم ---------- */
+.controls { min-height: 76px; padding-top: 1rem; }
+.controls__set { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 2.2rem; min-height: 48px; }
+.option { display: flex; align-items: center; gap: 0.55rem; }
+.option > span { margin-inline-end: 0.3rem; font-weight: 600; }
+.dot { position: relative; width: 44px; height: 44px; border: 3px solid var(--paper); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--line); }
+.dot--square { border-radius: 12px; }
+.dot[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--strong); }
+.chip { min-height: 44px; padding: 0.2rem 1.15rem; border-radius: 999px; background: var(--paper); font-weight: 500; transition: background-color 0.25s, color 0.25s; }
+.chip:hover { background: var(--tint); }
+.chip[aria-pressed="true"], .chip--action { background: var(--strong); color: var(--paper); }
+.chip--action:hover { background: var(--strong-hover); }
+
+@media (max-width: 860px) {
+  .services__layout { display: flex; flex-direction: column; align-items: stretch; gap: 0.6rem; }
+  .services__view { order: -1; }
+  .stage { margin-inline: calc(var(--gutter) * -0.5); border-radius: 20px; }
+  .stage__handle i { width: 46px; height: 46px; }
+  .controls { min-height: 0; padding-block: 0.8rem 0.6rem; }
+  .controls__set { gap: 0.6rem 1.5rem; }
+  .option > span { min-width: 3.9rem; }
+  .services__list { gap: 0.25rem; }
+  .pick { padding: 0.7rem 1rem; border-radius: 16px; }
+  .pick__name { font-size: 1.3rem; }
+  .pick[aria-pressed="false"] .pick__text { display: none; }
+}

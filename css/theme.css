@@ -1,0 +1,73 @@
+/* ==========================================================================
+   ألوان الموقع: ده الملف الوحيد اللي محتاج تعدّل فيه عشان تغيّر الألوان
+
+   ١) لتغيير لون الموقع كله: غيّر قيمة --brand تحت، وكل الدرجات هتتحسب لوحدها.
+   ٢) لاستخدام لون جاهز: غيّر data-theme في أول index.html
+      (sage | sky | rose | lavender | sand)
+   ========================================================================== */
+
+/* بيخلّي الانتقال بين الألوان ناعم */
+@property --brand  { syntax: "<color>"; inherits: true; initial-value: #869f86; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #e3ae78; }
+
+:root {
+  /* ألوان عينات الدهان */
+  --paint-sage: #869f86;
+  --paint-sky: #839fb5;
+  --paint-rose: #bb9290;
+  --paint-lavender: #9b90bb;
+  --paint-sand: #b59f78;
+
+  /* اللون الأساسي واللون المساعد */
+  --brand: var(--paint-sage);
+  --accent: #e3ae78;
+
+  transition: --brand 0.9s ease, --accent 0.9s ease;
+}
+
+[data-theme="sky"]      { --brand: var(--paint-sky);      --accent: #e8b98c; }
+[data-theme="rose"]     { --brand: var(--paint-rose);     --accent: #93ad95; }
+[data-theme="lavender"] { --brand: var(--paint-lavender); --accent: #e2b878; }
+[data-theme="sand"]     { --brand: var(--paint-sand);     --accent: #86a8a0; }
+
+/* --------------------------------------------------------------------------
+   درجات محسوبة من اللونين اللي فوق. الإضاءة ثابتة، فالكلام بيفضل واضح
+   مهما كان اللون اللي تختاره. مش محتاج تعدّل حاجة هنا.
+   -------------------------------------------------------------------------- */
+:root, .stage__layer, #service-day, #service-grid {
+  --paper: oklch(from var(--brand) 0.988 calc(c * 0.1) h);
+  --wall: oklch(from var(--brand) 0.95 calc(c * 0.36) h);
+  --wall-shade: oklch(from var(--brand) 0.918 calc(c * 0.48) h);
+  --tint: oklch(from var(--brand) 0.872 calc(c * 0.66) h);
+  --line: oklch(from var(--brand) 0.84 calc(c * 0.5) h);
+  --mid: oklch(from var(--brand) 0.76 calc(c * 0.95) h);
+  --tone: oklch(from var(--brand) 0.66 c h);
+  --deep: oklch(from var(--brand) 0.56 calc(c * 1.05) h);
+  --strong: oklch(from var(--brand) 0.42 calc(c * 1.1) h);
+  --strong-hover: oklch(from var(--brand) 0.36 calc(c * 1.1) h);
+  --ink: oklch(from var(--brand) 0.29 calc(c * 0.7) h);
+  --ink-soft: oklch(from var(--brand) 0.44 calc(c * 0.55) h);
+
+  --accent-soft: oklch(from var(--accent) 0.91 calc(c * 0.55) h);
+  --accent-deep: oklch(from var(--accent) 0.67 calc(c * 1.05) h);
+
+  /* ألوان ثابتة في الرسومات: النور والقطة والخشب والزرع */
+  --glow: #fbdcbb;
+  --cat: #e3ae78;
+  --cat-deep: #c48b54;
+  --wood-light: #ecd8bd;
+  --wood: #d6b48c;
+  --wood-deep: #b48d64;
+  --leaf: #7fa283;
+  --leaf-deep: #5c8165;
+}
+
+/* متصفحات قديمة مش بتدعم حساب الألوان: درجات المريمية ثابتة */
+@supports not (color: oklch(from red l c h)) {
+  :root, .stage__layer, #service-day, #service-grid {
+    --paper: #f9fbfa; --wall: #e8f0eb; --wall-shade: #dae6de; --tint: #c6d8cc;
+    --line: #c0cec5; --mid: #9ebaa8; --tone: #869f86; --deep: #5f816c;
+    --strong: #375643; --strong-hover: #284634; --ink: #22302a; --ink-soft: #4a5a51;
+    --accent-soft: #f5dcc4; --accent-deep: #c08a52;
+  }
+}

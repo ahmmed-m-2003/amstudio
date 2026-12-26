@@ -1,0 +1,240 @@
+/* أقسام الصفحة بالترتيب */
+
+/* ==========================================================================
+   ١) الواجهة: الصفحة نفسها أوضة. الخلفية هي الحيطة وتحتها الأرضية
+   ========================================================================== */
+.hero {
+  --room-w: min(66vw, 1000px, (100svh - 130px) * 1.45);
+  --floor-h: calc(var(--room-w) * 0.1);
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
+  min-height: max(100svh, 640px);
+  padding: calc(var(--header-h) + 0.75rem) 0 calc(var(--floor-h) + 1.75rem);
+  overflow: clip; background: var(--wall);
+}
+.hero__floor { position: absolute; inset: auto 0 0; height: var(--floor-h); background: linear-gradient(var(--wood), var(--wood-light) 55%); }
+.hero__floor::before { content: ""; position: absolute; inset: auto 0 100%; height: calc(var(--room-w) * 0.018); background: var(--paper); border-block-end: 2px solid var(--wood-deep); }
+.hero__content { position: relative; z-index: 2; }
+.hero__text { width: min(34rem, 38%); }
+.hero h1 { font-size: clamp(3rem, min(1.5rem + 5.2vw, 13.5svh), 6.5rem); }
+.hero .lede { margin-top: 1.1rem; max-width: 29rem; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.7rem; }
+
+.room { position: absolute; bottom: 0; left: max(-1vw, calc(50vw + 140px - var(--room-w))); z-index: 1; width: var(--room-w); max-width: none; height: auto; overflow: visible; }
+.room [data-depth] { will-change: transform; }
+
+@media (min-width: 861px) and (max-height: 780px) {
+  .hero h1 { font-size: clamp(3rem, 11.5svh, 5rem); }
+  .hero .lede { font-size: var(--text-base); line-height: 1.75; margin-top: 0.7rem; }
+  .hero__actions { margin-top: 1.1rem; }
+  .hero .paint { margin-top: 0.9rem; }
+  .hero .paint__card { height: 68px; }
+}
+
+/* الأوضة بتتفرش مرة واحدة أول ما الصفحة تفتح */
+.js .room .settle { animation: settle 0.9s var(--ease) backwards; animation-delay: calc(var(--n) * 90ms + 150ms); }
+@keyframes settle { from { opacity: 0; transform: translateY(-34px); } }
+.room .steam { animation: steam 4s ease-in-out infinite; }
+@keyframes steam { 0%, 100% { opacity: 0; transform: translateY(5px); } 50% { opacity: 0.75; transform: translateY(-4px); } }
+
+/* عينات الدهان */
+.paint { margin-top: clamp(1.2rem, 3svh, 2.2rem); }
+.paint legend { padding: 0; font-weight: 500; }
+.paint__cards { display: flex; gap: 0.55rem; margin-top: 0.65rem; }
+.paint__card {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  width: 66px; height: 78px; overflow: hidden;
+  border-radius: 7px; background: var(--chip); color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s;
+}
+.paint__card span { padding: 0.18rem 0; background: var(--paper); font-size: 0.875rem; line-height: 1.5; text-align: center; }
+.paint__card:hover { transform: translateY(-5px); }
+.paint__card[aria-pressed="true"] { transform: translateY(-9px) rotate(-2.5deg); box-shadow: 0 0 0 2px var(--strong); }
+html:not(.js) .paint { display: none; }
+
+/* ==========================================================================
+   ٢) المشاريع
+   ========================================================================== */
+.work__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 3rem; margin-bottom: clamp(2.2rem, 5vw, 4.5rem); }
+.work__head .lede { max-width: 27rem; }
+.work__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 5rem) clamp(1.25rem, 3vw, 3rem); }
+.project { position: relative; }
+/* لو عدد المشاريع فردي، آخر كارت بياخد العرض كله بدل ما يسيب مكان فاضي */
+.project:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.project__frame { overflow: hidden; border-radius: 22px; background: var(--tint); aspect-ratio: 4 / 3.5; }
+.project:last-child:nth-child(odd) .project__frame { aspect-ratio: 21 / 10; }
+.project__frame img { width: 100%; height: 116%; object-fit: cover; transform: translate3d(0, calc(var(--shift, 0.5) * -13.8%), 0); will-change: transform; }
+.project__info { margin-top: 1.1rem; }
+/* العرض ده بيخلي الوصف (حوالي ١٢٠ حرف) ييجي في تلات سطور */
+.project__about { max-width: 21em; margin-top: 0.35rem; color: var(--ink-soft); text-wrap: pretty; }
+.project__open { text-align: start; font: inherit; }
+.project__open::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+.project__open:focus-visible { outline: 0; }
+.project__open:focus-visible::after { outline: 3px solid var(--deep); outline-offset: 5px; }
+.project__cue { position: absolute; inset-block-start: 1rem; inset-inline-end: 1rem; display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.95rem; border-radius: 999px; background: var(--paper); font-size: var(--text-sm); font-weight: 500; pointer-events: none; }
+.project__cue[hidden] { display: none; }
+
+/* ==========================================================================
+   ٤) مراحل الشغل: مخطط بيتبني مع السكرول
+   المتغيرات --draw و --furnish و --paint و --lift بتتحدد من js/plan.js
+   ========================================================================== */
+.process__layout { display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); gap: clamp(1.5rem, 4vw, 4rem); }
+.process__stage { --draw: 1; --furnish: 1; --paint: 1; --lift: 0; grid-column: 2; grid-row: 1; position: sticky; top: 0; display: grid; place-items: center; height: 100svh; }
+.process__steps { grid-column: 1; grid-row: 1; }
+.step { min-height: 78svh; padding-top: 34svh; }
+.step:last-child { min-height: 115svh; } /* وقت زيادة عشان المجسم يتشاف كويس */
+.js .step { opacity: 0.35; transition: opacity 0.5s; }
+.js .step.is-active { opacity: 1; }
+.step__no { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--wall-shade); font: 700 1.5rem/1 var(--font-display); transition: background-color 0.5s; }
+.step.is-active .step__no { background: var(--accent); }
+.step h3 { margin-top: 1.1rem; font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.6rem); line-height: 1.35; }
+.step p { margin-top: 0.6rem; max-width: 27rem; color: var(--ink-soft); font-size: var(--text-lg); }
+
+.plan { position: relative; width: min(100%, 112svh); aspect-ratio: 600 / 460; perspective: 1900px; }
+/* كل طبقة بتاخد التحويل كامل لوحدها بدل preserve-3d، لأنه مش بيترسم صح في كل المتصفحات.
+   ترتيب الطبقات من تحت لفوق بيتعمل في js/plan.js */
+.plan__layer {
+  position: absolute; inset: 0; pointer-events: none;
+  transform:
+    translateY(calc(var(--lift) * 5%)) rotateX(calc(var(--lift) * 54deg)) rotateZ(calc(var(--lift) * -36deg))
+    scale(calc(1 - var(--lift) * 0.14)) translateZ(calc(var(--z, 0) * var(--lift) * 1px));
+}
+.plan__layer svg { width: 100%; height: 100%; overflow: visible; }
+.plan__layer--clone { display: none; }
+.is-lifted .plan__layer--clone { display: block; }
+.plan__sheet { fill: var(--paper); stroke: var(--line); }
+.plan__shadow { fill: var(--strong); opacity: calc(0.05 + var(--lift) * 0.12); transform: translate(calc(var(--lift) * -14px), calc(var(--lift) * 16px)); }
+.plan__grid { stroke: var(--line); stroke-width: 0.7; opacity: calc(0.75 - var(--paint) * 0.75); }
+.plan .fill { fill: color-mix(in oklab, var(--col) calc(var(--paint) * 100%), var(--paper)); }
+.plan__floor { opacity: var(--paint); }
+.plan__wall { fill: none; stroke: var(--strong); stroke-width: 10; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw)); }
+.plan__wall--thin { stroke-width: 2.5; stroke: var(--deep); }
+.plan__furniture { stroke: var(--strong); stroke-width: 1.5; stroke-linejoin: round; opacity: var(--furnish); }
+.plan__furniture > g { transform: translateY(calc((1 - var(--furnish)) * -26px * var(--n, 1))); }
+.plan__glow { opacity: var(--lift); mix-blend-mode: soft-light; }
+/* طبقات بتتكرر فوق بعض عشان الحيطان والعفش يبان ليهم ارتفاع */
+/* --blend: الألوان بتتغير بالتدريج في أول ربع من الحركة */
+.plan__layer--clone { --blend: min(1, var(--lift) * 4); --side: var(--mid); }
+.plan__layer--top { --side: var(--paper); }
+.plan__layer--clone .plan__wall { stroke: color-mix(in oklab, var(--side) calc(var(--blend) * 100%), var(--strong)); stroke-dashoffset: 0; }
+.plan__layer--clone .plan__wall--thin { stroke: color-mix(in oklab, var(--side) calc(var(--blend) * 100%), var(--deep)); stroke-width: calc(2.5px + var(--blend) * 7.5px); }
+.plan__layer--clone.is-above-sill .plan__wall--thin { display: none; }
+.plan__layer--clone.is-furniture * { fill: var(--deep); stroke: var(--deep); }
+.plan__layer--clone.is-furniture .flat { display: none; }
+
+/* ==========================================================================
+   ٥) من أنا
+   ========================================================================== */
+.about { background: var(--wall); }
+.about__layout { display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; gap: clamp(2rem, 6vw, 6.5rem); }
+.about__name { margin-bottom: 0.7rem; color: var(--strong); font-size: clamp(0.875rem, 4.3vw, var(--text-lg)); font-weight: 600; }
+.about__art { width: 100%; height: auto; overflow: visible; }
+.about__values { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2rem; margin-top: 2.3rem; }
+.about__values li { display: grid; grid-template-columns: auto 1fr; gap: 0 0.85rem; align-content: start; align-items: start; }
+.about__values .icon { width: 30px; height: 30px; margin-top: 0.2rem; color: var(--deep); stroke-width: 1.5; }
+.about__values strong { font-weight: 600; }
+.about__values span { grid-column: 2; color: var(--ink-soft); font-size: var(--text-sm); line-height: 1.7; }
+
+/* ==========================================================================
+   ٦) التواصل
+   ========================================================================== */
+.contact { padding-block: var(--section); }
+.contact__panel { position: relative; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: clamp(1.5rem, 5vw, 5rem); padding: clamp(1.6rem, 5vw, 5rem) clamp(1.4rem, 5vw, 5rem) 0; border-radius: 34px; overflow: hidden; background: var(--tint); }
+.contact__panel::after { content: ""; position: absolute; inset: auto 0 0; height: 42px; background: linear-gradient(var(--wood), var(--wood-light) 70%); }
+.contact__main { padding-bottom: calc(clamp(1.6rem, 5vw, 5rem) + 30px); }
+.contact__main .lede { color: var(--ink); }
+.contact__art { position: relative; z-index: 1; align-self: end; justify-self: center; width: min(100%, 400px); height: auto; margin-bottom: 14px; overflow: visible; }
+
+.choice { margin-top: 1.7rem; }
+.choice legend { font-weight: 600; }
+.choice__options { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
+.choice label { position: relative; display: inline-flex; align-items: center; gap: 0.55rem; min-height: 48px; padding: 0.4rem 1.15rem; border-radius: 13px; background: color-mix(in srgb, var(--paper) 62%, transparent); font-weight: 500; cursor: pointer; transition: background-color 0.25s, color 0.25s; }
+.choice label:hover { background: var(--paper); }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choice label:has(:checked) { background: var(--strong); color: var(--paper); }
+.choice label:has(:focus-visible) { outline: 3px solid var(--strong); outline-offset: 3px; }
+.contact__send { margin-top: 2rem; }
+html:not(.js) .choice { display: none; }
+
+.channels { display: flex; flex-wrap: wrap; gap: 0.4rem 1.7rem; max-width: 32rem; margin-top: 2rem; }
+.channels a { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 44px; font-weight: 500; text-decoration: underline transparent; text-underline-offset: 0.4em; transition: text-decoration-color 0.25s; }
+.channels a:hover { text-decoration-color: currentColor; }
+
+/* ---------- الفوتر ---------- */
+.footer { padding-bottom: 2.25rem; color: var(--ink-soft); font-size: var(--text-sm); }
+.footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.footer .logo { color: var(--ink); }
+
+/* ==========================================================================
+   شاشات أصغر
+   ========================================================================== */
+@media (max-width: 860px) {
+  /* --strip: شريط زيادة من الأرضية تحت الأوضة لعينات الدهان، فالأوضة تطلع لفوق */
+  .hero { --room-w: min(150vw, 860px); --strip: 3.9rem; --floor-h: calc(var(--room-w) * 0.1 + var(--strip)); min-height: 0; padding: calc(var(--header-h) + 0.6rem) 0 0; }
+  .hero__content { position: static; }
+  .hero__text { width: auto; }
+  .hero .lede { max-width: 34rem; margin-top: 0.7rem; font-size: var(--text-base); line-height: 1.7; }
+  .hero__actions { margin-top: 1.1rem; }
+  .hero h1 { font-size: clamp(3.1rem, 15.5vw, 5.5rem); }
+  .room { position: relative; left: auto; margin-inline-start: calc((100vw - var(--room-w)) * 0.62); margin-top: calc(var(--room-w) * 0.065 + 1rem); margin-bottom: var(--strip); }
+
+  /* عينات الدهان دواير صغيرة على الأرضية */
+  .paint {
+    position: absolute; bottom: 0.7rem; left: 50%; z-index: 3; translate: -50% 0;
+    display: flex; align-items: center; gap: 0.5rem; margin: 0;
+    padding-block: 0.15rem; padding-inline: 1rem 0.6rem; border-radius: 99px; background: var(--paper); white-space: nowrap;
+  }
+  .paint legend { float: inline-start; font-size: var(--text-sm); }
+  .paint__more { display: none; }
+  .paint__cards { gap: 0; margin: 0; }
+  .paint__card, .paint__card:hover, .paint__card[aria-pressed="true"] {
+    position: relative; display: grid; place-items: center; width: clamp(34px, 10.5vw, 40px); height: 40px;
+    overflow: visible; background: none; box-shadow: none; transform: none;
+  }
+  .paint__card::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: var(--chip); transition: box-shadow 0.3s; }
+  .paint__card[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--strong); }
+  .paint__card span { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+
+  .work__grid { display: block; }
+  .project + .project { margin-top: 2.8rem; }
+  .project__frame, .project:last-child:nth-child(odd) .project__frame { aspect-ratio: 4 / 3.6; }
+
+  .process__layout { display: block; }
+  .process__stage { z-index: 2; height: 52svh; margin-inline: calc(var(--gutter) * -1); padding: calc(var(--header-h) - 6px) 1rem 0.5rem; background: linear-gradient(var(--paper) 92%, transparent); }
+  .plan { width: min(100%, 50svh); perspective: 1100px; }
+  .step { min-height: 62svh; padding-top: 2.5rem; }
+  .step:last-child { min-height: 64svh; }
+
+  .about__layout, .contact__panel { grid-template-columns: 1fr; }
+  .about__art { order: 2; }
+  .contact { padding-block: 1rem 3rem; }
+  .contact__panel { width: calc(100% + var(--gutter)); margin-inline: calc(var(--gutter) / -2); border-radius: 26px; }
+  .contact__main { padding-bottom: 0; }
+  .contact__art { width: min(74%, 290px); }
+  .btn { width: 100%; }
+  .hero__actions .btn { width: auto; flex: 1 1 auto; padding-inline: 1.2rem; }
+}
+@media (max-width: 374px) { .hero__actions { gap: 0.5rem; } .hero__actions .btn { padding-inline: 0.7rem; font-size: var(--text-sm); } }
+@media (max-width: 480px) { .about__values { grid-template-columns: 1fr; gap: 1.2rem; } }
+
+@media (min-width: 861px) and (max-width: 1240px) {
+  .nav { gap: 1rem; }
+  .hero { --room-w: min(56vw, (100svh - 130px) * 1.45); }
+  .room { left: -1vw; }
+  .hero__text { width: 40%; }
+  .paint__card { width: 56px; }
+}
+
+/* تابلت بالعرض: العنوان ييجي في سطرين والزرارين جنب بعض */
+@media (min-width: 861px) and (max-width: 1120px) {
+  .hero h1 { font-size: min(6.9vw, 11.5svh); }
+  .hero .lede { font-size: var(--text-base); line-height: 1.75; }
+  .hero__actions { flex-wrap: nowrap; gap: 0.5rem; }
+  .hero__actions .btn { min-height: 48px; padding-inline: clamp(0.6rem, 1.6vw, 1rem); font-size: var(--text-sm); white-space: nowrap; }
+}
+
+/* اللي مفعّل "تقليل الحركة" في جهازه يشوف الموقع من غير أنيميشن */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .project__frame img { height: 100%; transform: none; }
+}
