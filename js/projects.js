@@ -13,7 +13,7 @@
   function readPhotos(card) {
     var extra = card.querySelector("template").content.querySelectorAll("img");
     return [card.querySelector(".project__frame img")].concat(Array.from(extra)).map(function (img) {
-      return { src: img.getAttribute("src"), alt: img.alt };
+      return { src: img.getAttribute("src"), alt: img.alt, name: img.dataset.name || "" };
     });
   }
 
@@ -23,6 +23,11 @@
     return count + (count <= 10 ? " صور" : " صورة");
   }
 
+  // الصورة اللي ليها data-name بيظهر اسمها
+  function photoLabel(photo, i, total) {
+    return (photo.name ? photo.name + " · " : "صورة ") + (i + 1) + " من " + total;
+  }
+
   function showPhoto(index) {
     current = (index + photos.length) % photos.length;
     image.src = photos[current].src;
@@ -30,7 +35,7 @@
     image.classList.remove("is-changing");
     void image.offsetWidth; // بيعيد تشغيل الأنيميشن مع كل صورة
     image.classList.add("is-changing");
-    part("count").textContent = "صورة " + (current + 1) + " من " + photos.length;
+    part("count").textContent = photoLabel(photos[current], current, photos.length);
     Array.from(thumbs.children).forEach(function (thumb, i) {
       thumb.setAttribute("aria-current", String(i === current));
     });
@@ -41,7 +46,7 @@
       var button = document.createElement("button");
       var img = document.createElement("img");
       button.type = "button";
-      button.setAttribute("aria-label", "صورة " + (i + 1));
+      button.setAttribute("aria-label", photo.name || "صورة " + (i + 1));
       img.src = photo.src;
       img.alt = "";
       button.appendChild(img);
@@ -54,6 +59,8 @@
     photos = readPhotos(card);
     part("title").textContent = card.querySelector("h3").textContent;
     part("caption").textContent = card.querySelector(".project__about").textContent;
+    var facts = card.querySelector(".project__facts"); // كارت البيانات اختياري
+    part("facts").innerHTML = facts ? facts.innerHTML : "";
     buildThumbs();
     showPhoto(0);
     viewer.showModal();

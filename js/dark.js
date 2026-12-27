@@ -1,4 +1,4 @@
-/* زرار الدارك مود. الألوان في css/dark.css، والاختيار بيتحفظ في متصفح الزائر.
+/* زرار الدارك مود. الألوان في css/theme.css، والاختيار بيتحفظ في متصفح الزائر.
    أول زيارة بتبدأ بالدارك مود (data-mode="dark" في أول index.html)،
    والسطر اللي تحته بيرجّع اللايت لو الزائر كان مختاره، قبل ما الصفحة تترسم */
 (function () {
@@ -11,10 +11,7 @@
   function sync() {
     button.setAttribute("aria-pressed", String(isDark()));
     button.title = isDark() ? "نوّر الموقع" : "دارك مود";
-    meta.content = getComputedStyle(document.querySelector(".hero")).backgroundColor;
-    // أوضة الخدمات تمشي مع الموقع، والزائر يقدر يغيّرها بعد كده من زرار النور
-    var light = document.querySelector('button[data-light="' + (isDark() ? "night" : "day") + '"]');
-    if (light) light.click();
+    meta.content = getComputedStyle(document.body).backgroundColor;
   }
 
   function apply(dark) {
