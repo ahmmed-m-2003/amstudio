@@ -50,9 +50,33 @@
     state.textContent = "لسه مفيش آراء. اكتب أول رأي.";
   }
 
+  var round = 0;
+  var lastLoad = 0;
+  var loaded = false;
+
+  // الرأي اللي لسه نازل من الصفحة دي مالوش id، فبيتحسب مختلف لحد ما ييجي من التخزين
+  function ids(items) { return items.map(function (review) { return review.id || "new"; }).join(); }
+
   function load() {
-    return Store.list("reviews", MOST).then(function (items) { reviews = items; render(); });
+    var mine = ++round;
+    lastLoad = Date.now();
+    return Store.list("reviews", MOST).then(function (items) {
+      if (mine !== round) return; // فيه تحميل أحدث، أو رأي جديد نزل في النص
+      var same = loaded && ids(items) === ids(reviews);
+      loaded = true;
+      reviews = items;
+      if (!same) render();
+    });
   }
+
+  // لما ترجع للصفحة بنجيب الآراء من جديد، عشان اللي اتمسح من الإدارة يختفي من غير تحديث
+  function comeBack() {
+    if (document.hidden || button.disabled || Date.now() - lastLoad < 2000) return;
+    load().catch(function () { /* الآراء اللي ظاهرة تفضل زي ما هي */ });
+  }
+  document.addEventListener("visibilitychange", comeBack);
+  window.addEventListener("focus", comeBack);
+  window.addEventListener("pageshow", function (event) { if (event.persisted) comeBack(); });
 
   function showError(text, field) {
     error.textContent = text;
@@ -75,12 +99,14 @@
     showError("");
     button.disabled = true;
     button.textContent = "بنزّل رأيك…";
+    round++; // أي تحميل شغال دلوقتي مش هيكون فيه الرأي الجديد
     Store.add("reviews", review).then(function () {
       form.reset();
       thanks.textContent = "شكرًا يا " + review.name + "، رأيك نزل.";
       reviews.unshift({ name: review.name, text: review.text, at: new Date().toISOString() });
       render();
       list.firstElementChild.classList.add("is-new");
+      if (!loaded) load().catch(function () { /* الرأي الجديد ظاهر، والباقي هييجي بعدين */ });
     }, function (problem) {
       showError(problem.code === "offline" ? "مفيش إنترنت دلوقتي. جرّب تاني." : "رأيك مانزلش. جرّب تاني بعد شوية.");
     }).then(function () {
