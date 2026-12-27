@@ -51,11 +51,6 @@ window.Store = (function () {
   }
   function signOut() { sessionStorage.removeItem(SESSION); }
 
-  function signIn(email, password) {
-    return post("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword" + key, { email: email, password: password, returnSecureToken: true })
-      .then(function (user) { saveSession(user.idToken, user.refreshToken, user.expiresIn); });
-  }
-
   // الإذن بيخلص كل ساعة، فبيتجدد لوحده
   function token() {
     var session = readSession();
@@ -150,7 +145,7 @@ window.Store = (function () {
     list: actions.list,
     update: actions.update,
     remove: actions.remove,
-    signIn: signIn,
+    startSession: saveSession, // بعد الدخول بجوجل (admin/google.js)
     signOut: signOut,
     signedIn: function () { return mode === "demo" || Boolean(readSession()); },
     day: function (iso) {
