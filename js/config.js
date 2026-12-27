@@ -1,7 +1,7 @@
 /* بيانات Firebase اللي بتتحفظ فيه الرسائل والآراء. الخطوات في admin/SETUP.md
    القيمتين دول مش سر، وعادي يظهروا في الموقع: الحماية في القواعد (admin/firestore.rules).
-   طول ما هما فاضيين، الموقع شغال على جهازك بوضع التجربة بس */
+   لو فضّيتهم، الموقع بيرجع لوضع التجربة على جهازك بس */
 window.AMSTUDIO_FIREBASE = {
-  projectId: "",
-  apiKey: ""
+  projectId: "amstudio-40da7",
+  apiKey: "AIzaSyB1wZjWqqdLEDXs1Yyo-6CZ_4RDsrqR0j0"
 };
